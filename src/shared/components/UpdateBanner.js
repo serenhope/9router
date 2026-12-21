@@ -196,7 +196,7 @@ export default function UpdateBanner({ pollMs = POLL_MS }) {
             <div className="upd-head">
               <span className="upd-icon material-symbols-outlined">upgrade</span>
               <div className="upd-head-text">
-                <p className="upd-kicker">Update available</p>
+                <p className="upd-kicker">{info.behindBy ? "Update available" : "Up to date"}</p>
                 {latestVersion && <span className="upd-version">{formatVersion(latestVersion)}</span>}
               </div>
               <button
