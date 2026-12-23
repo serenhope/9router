@@ -4,11 +4,11 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=20&duration=3500&pause=1200&color=F97815&center=true&vCenter=true&width=640&height=50&lines=One+gateway%2C+any+model;OpenAI%E2%80%91compatible+endpoint;Speaks+Claude+and+Gemini+too;Extra+features%2C+free+for+everyone" alt="One gateway, any model" />
 
-A fork of [Decolua/9router](https://github.com/Decolua/9router) with extra features for everyone who wants them.
+A fork of [serenhope/9router](https://github.com/serenhope/9router) — itself a fork of [Decolua/9router](https://github.com/Decolua/9router) — kept in sync and tuned for daily use at **aToolskit**.
 
-One gateway, one API key, any model: an OpenAI-compatible endpoint that routes to Claude, GPT, Gemini, Kimi, Qwen, GLM, DeepSeek, Grok and many more, with OAuth or your own accounts. This is still that router, with the parts I use daily changed and the rough edges fixed, free for anyone to use.
+One gateway, one API key, any model: an OpenAI-compatible endpoint that routes to Claude, GPT, Gemini, Kimi, Qwen, GLM, DeepSeek, Grok and many more, with OAuth or your own accounts. This is still that router, with the rough edges fixed and the parts used daily kept sharp. Free for anyone to use.
 
-![License](https://img.shields.io/badge/license-MIT-green) ![Upstream](https://img.shields.io/badge/upstream-Decolua%2F9router-blue) ![Edition](https://img.shields.io/badge/edition-fork--custom-orange)
+![License](https://img.shields.io/badge/license-MIT-green) ![Upstream](https://img.shields.io/badge/upstream-Decolua%2F9router-blue) ![Fork](https://img.shields.io/badge/fork-serenhope%2F9router-purple) ![Edition](https://img.shields.io/badge/edition-aToolskit-orange) ![Last commit](https://img.shields.io/github/last-commit/alvin-revoers/9router?style=flat-square&color=f97815)
 
 </div>
 
@@ -72,7 +72,7 @@ Once it is running:
 
 | | |
 | --- | --- |
-| Dashboard | `http://localhost:20127/dashboard` (first login: `seren123`, or set `INITIAL_PASSWORD`) |
+| Dashboard | `http://localhost:20127/dashboard` (first login: `seren123` — change it right away, or set `INITIAL_PASSWORD` before first run) |
 | OpenAI-compatible | `http://localhost:20127/v1` |
 | Claude-compatible | `http://localhost:20127/v1/messages` |
 | Gemini-native | `http://localhost:20127/v1beta/models/{model}:generateContent` |
@@ -96,6 +96,7 @@ The app reads a few environment variables with sensible defaults; see [.env.exam
 ## Credits
 
 - Built on **[Decolua/9router](https://github.com/Decolua/9router)** - full credit to upstream for the router, the providers and the translators.
+- Forked via **[serenhope/9router](https://github.com/serenhope/9router)** - the extra features and fixes this edition builds on.
 - Fork releases are tagged in [CHANGELOG.md](./CHANGELOG.md).
 - License: **MIT**, same as upstream. See [LICENSE](./LICENSE).
 
@@ -104,6 +105,8 @@ The app reads a few environment variables with sensible defaults; see [.env.exam
 <div align="center">
 
 If this fork helped you, a star is appreciated.
+
+<sub>maintained by <b>aToolskit</b></sub>
 
 [![Stars](https://img.shields.io/github/stars/alvin-revoers/9router?style=social)](https://github.com/alvin-revoers/9router/stargazers)
 
