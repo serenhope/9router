@@ -3,11 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import Card from "@/shared/components/Card";
 import { APP_CONFIG } from "@/shared/constants/appConfig";
-import { CATEGORY_META, categoryLabel, mergeChangelog, parseChangelog } from "@/shared/utils/changelogParse";
+import { CATEGORY_META, mergeChangelog, parseChangelog } from "@/shared/utils/changelogParse";
 
 function releaseTag(group) {
   const rest = group.rest.replace(/^\d+\s*changes?$/i, "").trim();
-  return rest || (group.changes ? `${group.changes} perubahan` : "");
+  return rest || (group.changes ? `${group.changes} changes` : "");
 }
 
 function versionTag(key) {
@@ -95,24 +95,24 @@ export default function ChangelogPage() {
     <div className="cl2">
       <section className="cl2-hero">
         <div className="cl2-hero-main">
-          <span className="cl2-eyebrow">Catatan rilis</span>
-          <h2 className="cl2-hero-title">{latest ? `v${versionTag(latest.key)}` : "Belum ada rilis"}</h2>
+          <span className="cl2-eyebrow">Release ledger</span>
+          <h2 className="cl2-hero-title">{latest ? `v${versionTag(latest.key)}` : "No releases"}</h2>
           <p className="cl2-hero-sub">
             {latest
               ? latest.label
-              : "Belum ada catatan untuk sumber ini"}
+              : "Nothing recorded for this source yet"}
           </p>
           <div className="cl2-hero-tags">
-            {latest && <span className="cl2-tag is-live">terbaru</span>}
-            {inUse && <span className="cl2-tag is-ok">digunakan</span>}
-            {latest && latest.titles.length > 1 && <span className="cl2-tag">{latest.titles.length} catatan digabung</span>}
-            <span className="cl2-tag">{active === "serenhope" ? "instansi ini" : "hulu"}</span>
+            {latest && <span className="cl2-tag is-live">latest</span>}
+            {inUse && <span className="cl2-tag is-ok">in use</span>}
+            {latest && latest.titles.length > 1 && <span className="cl2-tag">{latest.titles.length} entries merged</span>}
+            <span className="cl2-tag">{active === "serenhope" ? "this instance" : "upstream"}</span>
           </div>
         </div>
         <div className="cl2-hero-stats">
-          <div><span>Rilis</span><strong>{groups.length}</strong></div>
-          <div><span>Perubahan</span><strong>{totalChanges}</strong></div>
-          <div><span>Kategori</span><strong>{totalCats}</strong></div>
+          <div><span>Releases</span><strong>{groups.length}</strong></div>
+          <div><span>Changes</span><strong>{totalChanges}</strong></div>
+          <div><span>Categories</span><strong>{totalCats}</strong></div>
         </div>
       </section>
 
@@ -126,39 +126,39 @@ export default function ChangelogPage() {
             const used = !!top && !!currentKey && top.key.includes(currentKey);
             return (
               <button key={id} type="button" className={`cl2-source ${active === id ? "is-active" : ""}`} onClick={() => switchSource(id)}>
-                <span className="cl2-source-name">{name}{used && <i>digunakan</i>}</span>
-                <span className="cl2-source-meta">{top ? `v${versionTag(top.key)}` : "belum ada rilis"}</span>
+                <span className="cl2-source-name">{name}{used && <i>in use</i>}</span>
+                <span className="cl2-source-meta">{top ? `v${versionTag(top.key)}` : "no releases"}</span>
               </button>
             );
           })}
         </div>
         <div className="cl2-search">
           <span className="material-symbols-outlined">search</span>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Cari di catatan rilis" aria-label="Cari catatan rilis" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search this changelog" aria-label="Search changelog" />
         </div>
         <div className="cl2-tools">
-          <button type="button" onClick={expandAll}>Buka semua</button>
-          <button type="button" onClick={collapseAll}>Tutup semua</button>
+          <button type="button" onClick={expandAll}>Expand</button>
+          <button type="button" onClick={collapseAll}>Collapse</button>
         </div>
       </div>
 
       <div className="cl2-cats">
         <button type="button" className={catFilter === "all" ? "is-active" : ""} onClick={() => setCatFilter("all")}>
-          Semua<span>{totalChanges}</span>
+          All<span>{totalChanges}</span>
         </button>
         {catNames.map(([name, n]) => (
           <button key={name} type="button" className={catFilter === name ? "is-active" : ""} onClick={() => setCatFilter(catFilter === name ? "all" : name)}>
-            {categoryLabel(name)}<span>{n}</span>
+            {name}<span>{n}</span>
           </button>
         ))}
         {(q || catFilter !== "all") && (
-          <span className="cl2-filtered">{view.length} rilis cocok</span>
+          <span className="cl2-filtered">{view.length} matching release{view.length === 1 ? "" : "s"}</span>
         )}
       </div>
 
-      {sources === null && <Card className="cl2-loading">Memuat catatan rilis<span className="animate-pulse">…</span></Card>}
-      {sources && !groups.length && <Card className="cl2-loading">Belum ada catatan rilis untuk sumber ini.</Card>}
-      {sources && groups.length > 0 && !view.length && <Card className="cl2-loading">Tidak ada perubahan yang cocok dengan filter.</Card>}
+      {sources === null && <Card className="cl2-loading">Loading changelog<span className="animate-pulse">…</span></Card>}
+      {sources && !groups.length && <Card className="cl2-loading">No changelog available for this source.</Card>}
+      {sources && groups.length > 0 && !view.length && <Card className="cl2-loading">No change matches that filter.</Card>}
 
       <div className="cl2-list">
         {view.slice(0, limit).map((group, i) => {
@@ -173,11 +173,11 @@ export default function ChangelogPage() {
                 </div>
                 <div className="cl2-rel-mid">
                   <div className="cl2-rel-tags">
-                    {group.titles.length > 1 && <span className="cl2-tag">{group.titles.length} digabung</span>}
-                    {i === 0 && <span className="cl2-tag is-live">terbaru</span>}
+                    {group.titles.length > 1 && <span className="cl2-tag">{group.titles.length} merged</span>}
+                    {i === 0 && <span className="cl2-tag is-live">latest</span>}
                   </div>
                   <div className="cl2-rel-counts">
-                    {group.cats.map((c) => `${c.items.length} ${categoryLabel(c.name).toLowerCase()}`).join(", ")}
+                    {group.cats.map((c) => `${c.items.length} ${c.name.toLowerCase()}`).join(", ")}
                   </div>
                 </div>
                 <span className="cl2-rel-badge">{group.changes}</span>
@@ -193,7 +193,7 @@ export default function ChangelogPage() {
                         <div className="cl2-cat-head">
                           <span className="cl2-cat-badge" style={{ background: meta.tint, color: meta.color }}>
                             <span className="material-symbols-outlined">{meta.icon}</span>
-                            {categoryLabel(cat.name)}
+                            {cat.name}
                           </span>
                           <span className="cl2-cat-n">{cat.items.length}</span>
                         </div>

@@ -525,3 +525,11 @@ html.materialyou main .cl2-rel-counts[class][class][class] {
   overflow: visible !important;
   text-overflow: clip !important;
 }
+@media (max-width: 760px) {
+  html.materialyou main .hs-platform[class][class][class] {
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+}

@@ -2,53 +2,53 @@
 
 ## Features
 
-- **Laporan pemakaian per kunci API**: ringkasan token, permintaan, biaya hari ini, dan batas laju, lengkap dengan grafik aktivitas harian, komposisi token, pembagian per penyedia, tabel model yang paling sering dipakai, panggilan terbaru, dan daftar model yang bisa dipanggil. Semua angka hanya mengambil data kunci yang dipilih.
-- **Pembaruan daftar model penyedia**: pencarian model baru dijalankan berkala untuk penyedia yang terhubung lewat akun web, OAuth, atau kunci API. Daftar terakhir yang berhasil tetap dipakai bila pembaruan gagal, dan tombol pembaruan manual tersedia di Model Editor.
-- **Laporan pemakaian semua kunci**: menampilkan setiap kunci yang terdaftar, termasuk yang belum pernah dipakai, beserta jumlah permintaan, token, biaya, dan waktu terakhir digunakan.
-- **Hubungkan ulang koneksi OAuth**: perbarui izin koneksi yang sudah ada tanpa mengubah nama, prioritas, atau pengaturannya, sekaligus membersihkan status kedaluwarsa.
-- **Hasil uji lebih mudah dibaca**: keluaran uji pytest dan Go kini mempertahankan bagian kegagalan apa adanya dan merapikan karakter warna agar tidak mengganggu.
-- **Pilih banyak baris di Proxy Pools**: tekan Shift sambil mengklik untuk memilih rentang baris, lalu jalankan tindakan massal pada pilihan tersebut.
-- **Penyesuaian dari rilis hulu v0.6.5**: tambahan logo penyedia, pengujian, dan modul pencatatan dari hulu tanpa mengubah bagian inti milik fork ini.
-- **Jalur langsung penyedia baru**: lima penyedia kini punya jalur langsung sendiri, didampingi perluasan daftar penyedia dan metode masuk OAuth baru.
-- **Pemutaran ulang proses berpikir**: percakapan berpikir Claude dan Codex disimpan aman di database lokal serta dipulihkan otomatis saat koneksi terkena batas laju.
-- **Penyedia pencarian Desearch**: tersedia lengkap dengan pengujian kunci dan pemeriksaan koneksi langsung.
-- **Preset Token Saver**: tambahan preset instruksi khusus beserta contoh percakapan, dan pengaturan izin REA pada permintaan yang diterjemahkan.
-- **Filter pemakaian yang seragam**: cara membaca filter periode dan kunci disatukan agar angka di semua halaman pemakaian konsisten.
-- **Peta penyedia lebih luas**: tiga lingkaran dengan 23 penyedia, pencarian, filter, tampilan orbit atau daftar, panel detail, dan simpan ingatan.
-- **Tampilan baru seluruh dashboard**: palet kertas, tinta, kuning, mint, biru, coral, dan ungu yang serasi, font baru, sidebar krem, serta judul dan penjelasan khas di tiap menu.
-- **Halaman pemakaian yang lebih rapi**: disusun ulang menjadi tujuh tab bernomor dengan empat kartu ringkasan putih dan panel berbingkai di tiap tab.
-- **Fitur eksperimen tanpa pindah halaman**: jendela eksperimen kini muncul di atas menu saat ini agar konteks tidak hilang.
-- **Fitur proxy dan jaringan dari xRouter**: pemindaian otomatis, panen proxy, pembersihan proxy mati, pengelolaan V2Ray, dan pengaturan jaringan kini tersedia.
-- **Penyedia khusus baru**: adcode, gptme, ovh, dan venice beserta pengelolaan koneksi, pengecekan akun, dan ringkasan pemakaiannya.
-- **Logo penyedia lengkap**: 413 ikon berbentuk kotak 1:1 berlatar putih dengan sudut melengkung, termasuk nama alternatif penyedia.
-- **Statistik Host lebih rapi**: header kuning, pengukur memori dan penyimpanan berwarna, serta angka yang mudah dibaca di desktop maupun ponsel.
+- **API key usage console**: a key-scoped summary of tokens, requests, spend today, and rate limits, plus a daily activity chart, token mix, provider split, sortable model traffic table, recent calls, and a collapsible catalog of callable models. Every panel reads only data for the selected key.
+- **Daily provider model sync**: scheduled discovery of new models for every web, OAuth, and API-key provider. The last successful list stays in place if a sync fails, and a manual sync button is available in Model Editor.
+- **Usage report for all keys**: every configured key is listed, including unused ones, with request, token, cost, and last-used figures.
+- **OAuth Reconnect**: refresh an existing OAuth connection in place without changing its name, priority, or settings, while clearing stale health state.
+- **Readable test output filters**: pytest and Go output now preserves failure sections verbatim and normalizes color and redraw characters so results stay clear.
+- **Range selection in Proxy Pools**: Shift+click selects a contiguous range of visible rows, and bulk actions apply to the full selection.
+- **Upstream v0.6.5 features**: brought in upstream-only providers, logos, tests, and helpers while keeping this fork's database, keys, chat, and UI intact.
+- **Direct provider executors**: five providers now run on their own direct lanes, alongside new provider registries and OAuth modules.
+- **Claude and Codex thinking replay**: encrypted local storage and replay of reasoning traces, with automatic recovery when a connection hits a rate limit.
+- **Desearch search provider**: a new web search provider with key validation and live connection testing.
+- **Token Saver presets and REA allow**: custom prompt presets with example conversations, plus an REA allow toggle for translated requests.
+- **Unified usage queries**: one shared parser for period and key filters so usage figures stay consistent across pages.
+- **Provider Universe expansion**: three orbit rings with 23 providers, search, filters, orbit or roster views, a node inspector, and a memory toggle.
+- **Studio Brut UI remake**: a coordinated paper, ink, yellow, mint, sky, coral, and lilac palette, new fonts, a cream sidebar, and a distinct studio hero on every menu.
+- **Request ledger for Usage & Analytics**: seven numbered tabs, four white summary cards, and white framed panels in every tab.
+- **Experimental features modal**: opens in the same modal shell over the current page instead of navigating away.
+- **xRouter proxy and network features**: automatic scan, proxy harvest, dead proxy cleanup, V2Ray management, and network settings.
+- **Specialized provider executors**: added adcode, gptme, ovh, and venice with connection handling, account checks, and usage helpers.
+- **Complete provider logos**: 413 square 1:1 white rounded plates, including brand aliases, with missing logos generated.
+- **Host Statistics restyle**: a yellow accent header, colored memory and storage meters, and a clean stat grid on desktop and mobile.
 
 ## Fixes
 
-- **Logo selalu kotak dan melengkung**: semua logo penyedia berbentuk 1:1 berlatar putih dengan sudut melengkung, tanpa bingkai tambahan atau distorsi.
-- **Kartu pemakaian kembali terlihat**: panel putih di semua tab Pemakaian pulih dan tab kuning aktif tidak lagi terpotong saat dipindah.
-- **Ukuran ikon dan teks diseragamkan**: tombol, panel, dan angka ringkasan kini memakai ukuran yang proporsional di seluruh menu.
-- **Bilah atas lebih bersih**: tombol pencarian dihapus sementara pintasan ⌘K tetap aktif, dan ikon GitHub tidak lagi memakai bayangan tebal.
-- **Judul catatan rilis lebih sederhana**: baris tanggal dan jumlah perubahan dihapus dari judul rilis pada jendela catatan rilis.
-- **Riwayat rilis lengkap**: seluruh catatan rilis lama dikembalikan agar bisa dibaca dari awal hingga sekarang.
-- **Bersihkan elemen berlebih**: breadcrumb ganda, tombol mengambang, dan tombol tutup kembar dihapus, warna kertas, tinta, dan coral disatukan.
-- **Kartu penyedia lebih ringkas**: teks bantuan panjang di 55 penyedia dihapus, tautan pengaturan tetap tersedia.
-- **Pencarian berkas bantu Meta AI diperluas**: lokasi pencarian diperluas, izin berkas diperbaiki, dan cache dibersihkan saat pencopotan.
-- **Pembangunan aplikasi tanpa galat impor**: kelengkapan ekspor dan pengaturan disesuaikan agar build berhasil bersih.
-- **Loading di tengah halaman**: indikator loading kini tampil di tengah, tidak lagi menempel di pojok kiri atas.
-- **Bingkai kartu pulih di semua menu**: kartu putih kembali terlihat sementara warna dan garis Statistik Host tetap rapi.
+- **Provider logos pinned square**: all provider logos use a 1:1 white rounded plate with no extra frame or distortion.
+- **Usage cards and active tab restored**: white panels are visible again in every tab, and the active yellow tab is no longer clipped when switching.
+- **Normalized icon and text sizes**: buttons, panels, and summary figures now use consistent sizes across all menus.
+- **Cleaner topbar**: the topbar search button is removed while the ⌘K shortcut stays active, and the GitHub icon button has no offset shadow.
+- **Simpler release headers**: removed the date and change-count line from release headers in the changelog modal.
+- **Full changelog history restored**: earlier release notes recovered so the complete history is readable.
+- **UI cleanup**: removed the duplicate breadcrumb, floating guide button, sidebar plate, duplicate close buttons, and unified the paper, ink, and coral palette.
+- **Simpler provider cards**: removed long help text from 55 providers while keeping setup links.
+- **Meta AI sidecar discovery**: widened binary search, fixed executable permissions, cleared cache on uninstall, and exposed the resolved path in status.
+- **Clean production build**: reconciled missing exports and configuration so the build finishes without import errors.
+- **Centered loading states**: replaced the top-left skeleton slab with a centered paper spinner panel and centered the dynamic experiments fallback.
+- **Card frames restored**: scoped Host Statistics overrides so white framed cards return on every menu without losing the Stats styling.
 
 ## Improvements
 
-- **Ukuran berkas gaya dipangkas**: CSS turun dari 429 KB menjadi 340 KB sehingga halaman lebih ringan.
-- **Kode eksperimen dimuat saat dibuka**: jendela eksperimen tidak lagi ikut memuat halaman utama sehingga first load lebih ringan.
-- **Logo lebih ringan**: 443 logo dikompresi ke 96×96, ukuran aset turun dari 6,49 MB menjadi 0,66 MB.
-- **Pemeriksaan notifikasi lebih hemat**: jeda diperpanjang dan dihentikan saat tab tidak aktif untuk mengurangi beban server.
-- **Pemeriksaan tampilan menyeluruh**: 8 menu × 120 elemen tidak menunjukkan perbedaan, tanpa luapan horizontal, memori sekitar 143 MB.
+- **Smaller CSS payload**: removed three legacy stylesheets, narrowed the Tailwind scan, and dropped the Inter font download, cutting built CSS from 429 KB to 340 KB.
+- **Lighter initial JS**: the Experiments client is loaded only when the modal opens, lowering first-load bundle size on main dashboard routes.
+- **Compressed provider logos**: capped 443 logos at 96×96 palette PNGs, shrinking assets from 6.49 MB to 0.66 MB.
+- **Lower polling overhead**: notification polling slowed from 4s to 8s and pauses while the tab is hidden.
+- **Visual parity check**: A/B computed styles across 8 routes × 120 elements showed zero diffs, no horizontal overflow, and about 143 MB RSS.
 
 ## Chores
 
-- **Rilis v26.12.2026**: lencana versi di dashboard, jendela catatan rilis, dan informasi versi kini sama.
+- **Version bump**: v26.12.2026 (same-day release); dashboard badge, /api/version, and changelog modal all read from this release.
 
 # 2026-12-25 · 18 changes
 
