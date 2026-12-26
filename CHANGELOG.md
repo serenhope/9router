@@ -1,4 +1,4 @@
-# 2026-12-26 · 41 changes
+# 2026-12-26 · 42 changes
 
 ## Features
 
@@ -40,6 +40,7 @@
 
 ## Improvements
 
+- **Flat cards with a soft baseline**: hard black drop shadows are gone from every menu and login, replaced by one faint grey line under each card.
 - **Honest provider orbit labels**: the provider universe toggle now says Show links, counts orbit links, and explains that links are drawn live from connected providers instead of being saved.
 - **Consistent menu introductions**: every menu, including all media provider pages, now opens with the same yellow title banner and short description.
 - **Tidy cards and labels**: uniform card frames, eight-pixel icon spacing, and wrapping long labels remove clipped text on desktop and mobile.

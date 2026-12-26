@@ -741,3 +741,33 @@ html.materialyou main .group-new-pill[class] {
     line-height: 1.35 !important;
   }
 }
+
+/* Flat frames: replace hard black offset shadows with one faint grey baseline. */
+html.materialyou main :is(
+  .neo-panel, .st-hero, .st-panel, .st-card, .ul-mast, .ul-figure, .pg-graph,
+  .ex-card, .ex-btn, .neo-button, .st-btn, .cl2-rel, .lgx-card,
+  button[class*="bg-primary"], button[class*="bg-red"], button[class*="bg-rose"]
+)[class][class][class],
+html.materialyou main .cl2-rel li,
+html.materialyou main div[class*="shadow-[var(--nb-shadow"],
+html.materialyou main button[class*="shadow-[var(--nb-shadow"],
+html.materialyou .lgx-card[class][class][class],
+html.materialyou [role="dialog"],
+html.materialyou .modal-content,
+html.materialyou header.topbar .topbar-actions div.slide-in-top[class*="bg-surface"] {
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.14) !important;
+}
+html.materialyou main :is(.neo-button, .st-btn, .ex-btn):hover,
+html.materialyou main :is(.neo-button, .st-btn, .ex-btn):active,
+html.materialyou main button[class*="bg-primary"]:hover {
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.14) !important;
+  transform: none !important;
+}
+
+html.materialyou main section.ul-view :is(.neo-panel, .pg-graph, [class*="rounded-xl"], [class*="rounded-lg"], .pg-memory-btn)[class][class][class][class] {
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.14) !important;
+}
+
+html.materialyou main *:is(.arena-slot, .chrome-segment-indicator, .rd-stat, .sk-empty, .sk-onboard)[class][class][class][class] {
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.14) !important;
+}
