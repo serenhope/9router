@@ -2,53 +2,53 @@
 
 ## Features
 
-- **API key usage console** (`src/shared/components/ApiKeyDashboard.js`, `src/shared/styles/clean-neo.css`): key-scoped bullet KPI strip (tokens, requests, spend today, rate limits), daily activity chart, token mix and provider split, sortable model traffic ledger, recent calls, and a collapsible callable-model catalog. All panels read key-filtered `/api/usage/stats`, `/chart`, `/leaderboard` and `/history`; the global `/api/usage/sparks` is not used.
-- **Daily provider model sync** (`src/lib/modelSync/liveSync.js`, `src/lib/modelSync/providerModelsConfig.js`, `src/app/api/models/live-sync/route.js`, `src/instrumentation.js`, `src/shared/services/initializeApp.js`): budgeted 24-hour discovery of new models for all `webCookie`, `oauth` and `apikey` providers from public catalogues plus active connections, keeping the last good list on failure; `MODEL_AUTO_SYNC=off` disables it. Results merge into `/api/models` and `/api/usage/available-models`, with a status/manual-trigger endpoint and a "Sync provider models" button in Model Editor.
-- **Usage keys report** (`src/app/api/usage/keys/route.js`, `src/app/api/usage/stats/route.js`): `GET /api/usage/keys` reports every configured key including unused ones with request, token, cost and last-used figures; `/api/usage/stats?keyId=` filters stats by key for admin sessions while key sessions stay scoped to their own key.
-- **OAuth Reconnect** (`src/app/api/oauth/[provider]/[action]/route.js`, `src/shared/components/OAuthModal.js`, `src/app/(dashboard)/dashboard/providers/[id]/ConnectionRow.js`): re-authorize an existing OAuth connection in place, preserving its id, name, priority and settings while refreshing credentials and clearing stale health state.
-- **RTK test-output filters** (`open-sse/rtk/filters/pytest.js`, `open-sse/rtk/filters/goTestJson.js`, `open-sse/rtk/filters/testOutputUtils.js`): `pytest` and `go-test-json` filters keep failure sections verbatim, normalize ANSI/OSC and carriage-return redraws, and exempt Read/read_file/view results.
-- **Proxy Pools range selection** (`src/app/(dashboard)/dashboard/proxy-pools/page.js`): Shift+click selects a contiguous range of visible rows; bulk actions keep targeting the filtered selection.
-- **Upstream v0.6.5 code port** (`9cba39ce`, `ed755243`, `104b9a4b`): 439 upstream-only files brought in (172 provider logos, 170 unit tests, `thinkingRepo.js`, `usageQuery.js`, `usageGrouping.js`, `keyLimits.js`, `keyAccessDraft.js`, `KeyEditor.module.css`, `UsageCredentialModal.js`, `AzureDeploymentPoolFields.js`, `DeferredGoogleAnalytics.js`, `docs/usage-by-key.md`, `docs/CODEX_STT.md`) while preserving fork-specific DB, key, chat and UI modules.
-- **Direct provider executors and registries** (`open-sse/executors/{chatgpt,claude,google-ai-plan,kimi,mistral}.js`, `open-sse/providers/registry/{chatgpt,desearch,google-ai-plan}.js`, `src/lib/oauth/providers/{chatgpt,google-ai-plan,opencode-console,opendesign}.js`): five direct executors wired into the dispatch map alongside existing web aliases, three provider registries appended to the 190-entry registry, and four OAuth modules integrated.
-- **Claude and Codex thinking replay** (`open-sse/services/{claudeThinkingStore,codexThinkingStore,geminiThoughtSignatureStore}.js`, `open-sse/executors/codex.js`, `open-sse/executors/claude.js`, `src/sse/services/auth.js`): encrypted SQLite replay with per-provider and per-endpoint scope, reasoning scope capture and input preparation for Codex, and automatic recovery of Codex/Claude rate-limit locks before credential selection.
-- **Desearch search provider** (`open-sse/services/desearch.js`, `open-sse/handlers/search/{callers,normalizers}.js`, `src/app/api/providers/validate/route.js`, `src/app/api/providers/[id]/test/testUtils.js`): request builder, offset validation, result normalizer, and live probe for key validation and connection tests.
-- **Token Saver custom prompt presets and REA allow** (`open-sse/rtk/customPrompt.js`, `open-sse/handlers/chatCore.js`, `src/app/api/chat.js`, `src/lib/db/repos/settingsRepo.js`, `TokenSaverClient.js`): preset custom prompts with example conversation pairs, plus an `REA allow` toggle applied to translated requests and surfaced in the Token Saver UI.
-- **Centralized usage query** (`src/app/api/usage/usageQuery.js`, `src/app/api/usage/stats/route.js`): shared `parseUsageQuery` for period and key filters, with admin key scoping preserved.
-- **Provider Universe expansion** (`src/app/(dashboard)/dashboard/usage/components/ProviderGraph.js`, `src/shared/styles/usage-console.css`): 800×620 canvas, three orbit rings with 36-node capacity, catalog adding 18 nodes (23 total), search and filter, Orbit/Roster views, node inspector, zoom to 115%, Live pulse and memory toggle.
-- **Studio Brut full UI remake** (`src/shared/styles/neobrutalism-final.css`, `src/app/layout.js`, `src/shared/styles/workbench.css`, `Sidebar.js`, `Header.js`, `pageHeroCopy.js`): coordinated paper/ink/yellow/mint/sky/coral/lilac palette, Space Grotesk and Space Mono typography, cream sidebar with yellow active row, distinct studio hero copy on all 27 menus, and reorganized navigation.
-- **Usage & Analytics Request ledger** (`UsageConsole.js`, `usage-console.css`): seven numbered tabs, white masthead, four identical white KPI cards, white ruled panels with hard ink shadow on every tab, and normalized icon and label sizes.
-- **Experimental features floating modal** (`src/shared/components/ExperimentsModal.js`, `HeaderMenu.js`): opens in the same modal shell as the changelog instead of leaving the current page.
-- **xRouter proxy and network port** (`2d096334`): `src/app/api/proxy-pools/{auto-scan,harvest,prune-dead,v2ray}/route.js`, `src/lib/v2ray/{manager,parser}.js`, `open-sse/utils/proxyDispatcher.js`, `open-sse/services/{wreqSessionPool,virtualDevice}.js`, `open-sse/config/{tlsConfig,zcodeIdentity}.js`, `src/lib/mimoReverseProxy.js` and `src/lib/network/harvesterUtils.js`.
-- **Specialized provider executors and registries** (`2d096334`): `adcode`, `gptme`, `ovh` and `venice` appended to the 193-entry registry and executor map, `AdcodeAuthModal` wired into provider OAuth, `bulkCreateProviderConnections`, `probeChatGptAccount`, `isFreePiApiKeyConnection`, GLM claim/reset card and balance helpers, plus `getAdcodeUsage`, `getChatGptWebUsage` and `getNousUsage`.
-- **Missing provider logos** (`0871e3a2`, `scripts/fillProviderLogos.mjs`, `src/shared/utils/providerIcon.js`): generated 96×96 white rounded 1:1 plates for `adcode`, `tagflow`, `gptme`, `desearch` and `google-ai-plan` with 125 alias copies (413 files in `public/providers/v10/`), plus alias mappings for `tagflow`, `gpt-me`, `kepler`, `freebuff-code`, `kilo-free`, `qianfan`, `ernie` and `hunyuan`.
-- **Host Statistics restyle** (`53c928b9`, `HostStatsCard.js`, `neobrutalism-final.css`): flat ruled Studio Brut header with yellow accent and platform pill, ink-bordered RAM and storage meters in mint/yellow/coral, and a 4×2 mono stat grid that collapses to 2 columns on mobile.
+- **Laporan pemakaian per kunci API**: ringkasan token, permintaan, biaya hari ini, dan batas laju, lengkap dengan grafik aktivitas harian, komposisi token, pembagian per penyedia, tabel model yang paling sering dipakai, panggilan terbaru, dan daftar model yang bisa dipanggil. Semua angka hanya mengambil data kunci yang dipilih.
+- **Pembaruan daftar model penyedia**: pencarian model baru dijalankan berkala untuk penyedia yang terhubung lewat akun web, OAuth, atau kunci API. Daftar terakhir yang berhasil tetap dipakai bila pembaruan gagal, dan tombol pembaruan manual tersedia di Model Editor.
+- **Laporan pemakaian semua kunci**: menampilkan setiap kunci yang terdaftar, termasuk yang belum pernah dipakai, beserta jumlah permintaan, token, biaya, dan waktu terakhir digunakan.
+- **Hubungkan ulang koneksi OAuth**: perbarui izin koneksi yang sudah ada tanpa mengubah nama, prioritas, atau pengaturannya, sekaligus membersihkan status kedaluwarsa.
+- **Hasil uji lebih mudah dibaca**: keluaran uji pytest dan Go kini mempertahankan bagian kegagalan apa adanya dan merapikan karakter warna agar tidak mengganggu.
+- **Pilih banyak baris di Proxy Pools**: tekan Shift sambil mengklik untuk memilih rentang baris, lalu jalankan tindakan massal pada pilihan tersebut.
+- **Penyesuaian dari rilis hulu v0.6.5**: tambahan logo penyedia, pengujian, dan modul pencatatan dari hulu tanpa mengubah bagian inti milik fork ini.
+- **Jalur langsung penyedia baru**: lima penyedia kini punya jalur langsung sendiri, didampingi perluasan daftar penyedia dan metode masuk OAuth baru.
+- **Pemutaran ulang proses berpikir**: percakapan berpikir Claude dan Codex disimpan aman di database lokal serta dipulihkan otomatis saat koneksi terkena batas laju.
+- **Penyedia pencarian Desearch**: tersedia lengkap dengan pengujian kunci dan pemeriksaan koneksi langsung.
+- **Preset Token Saver**: tambahan preset instruksi khusus beserta contoh percakapan, dan pengaturan izin REA pada permintaan yang diterjemahkan.
+- **Filter pemakaian yang seragam**: cara membaca filter periode dan kunci disatukan agar angka di semua halaman pemakaian konsisten.
+- **Peta penyedia lebih luas**: tiga lingkaran dengan 23 penyedia, pencarian, filter, tampilan orbit atau daftar, panel detail, dan simpan ingatan.
+- **Tampilan baru seluruh dashboard**: palet kertas, tinta, kuning, mint, biru, coral, dan ungu yang serasi, font baru, sidebar krem, serta judul dan penjelasan khas di tiap menu.
+- **Halaman pemakaian yang lebih rapi**: disusun ulang menjadi tujuh tab bernomor dengan empat kartu ringkasan putih dan panel berbingkai di tiap tab.
+- **Fitur eksperimen tanpa pindah halaman**: jendela eksperimen kini muncul di atas menu saat ini agar konteks tidak hilang.
+- **Fitur proxy dan jaringan dari xRouter**: pemindaian otomatis, panen proxy, pembersihan proxy mati, pengelolaan V2Ray, dan pengaturan jaringan kini tersedia.
+- **Penyedia khusus baru**: adcode, gptme, ovh, dan venice beserta pengelolaan koneksi, pengecekan akun, dan ringkasan pemakaiannya.
+- **Logo penyedia lengkap**: 413 ikon berbentuk kotak 1:1 berlatar putih dengan sudut melengkung, termasuk nama alternatif penyedia.
+- **Statistik Host lebih rapi**: header kuning, pengukur memori dan penyimpanan berwarna, serta angka yang mudah dibaca di desktop maupun ponsel.
 
 ## Fixes
 
-- **Provider logos forced 1:1 white and rounded** (`src/shared/styles/neobrutalism-final.css`, `ProviderGraph.js`, `usage-console.css`): frame and image pinned to square aspect ratio with white background and 10px/8px radii, plus white rounded `.pg-logo-plate` on SVG nodes; verified zero violations across providers, CLI tools, media-providers and quota.
-- **Usage cards invisible and active tab clipped** (`usage-console.css`): `.ul-tabs` overflow set to visible with wrapping, active yellow tab kept intact, and white bordered panels restored on Signal, Leaderboard, Savings, Insights, Errors, Details and Logs.
-- **Oversized icons and text** (`workbench.css`, `usage-console.css`): removed the global 18px icon override, normalized buttons to 14px, panels to 16px and KPI figures to 20px across all 27 routes.
-- **Topbar search button and GitHub shadow removed** (`Header.js`, `neobrutalism-final.css`): `⌘K` shortcut kept; GitHub icon button renders without offset shadow.
-- **Changelog release meta removed** (`src/shared/components/ChangelogModal.js`, `src/app/(dashboard)/dashboard/changelog/page.js`): dropped the "date, N changes" line from release headers and source tabs.
-- **Full changelog history restored** (`CHANGELOG.md`): 103 earlier release sections recovered from git history instead of showing only the two newest versions.
-- **UI cleanup** (`src/shared/components/layouts/DashboardLayout.js`, `src/app/login/page.js`, `src/shared/components/ChangelogModal.js`, `UpdateBanner.js`, `WelcomeModal.js`, `Modal.js`, `src/shared/styles/clean-neo.css`): removed breadcrumb card, guide FAB, sidebar plate, "Open full page", login feature cards and masthead, duplicate X on banners; unified paper/ink/coral palette, notification panel and status dot.
-- **Provider help text removed** (`open-sse/providers/registry/*.js`): stripped `display.notice.text` from 55 registries while keeping setup links.
-- **Meta AI sidecar discovery** (`src/lib/wameta/sidecar.js`, `src/lib/cliTools/installCli.js`, `src/app/api/wameta/sidecar-install/route.js`): widened binary search (env override, data dir, PATH, nested dirs), auto-chmod 755, reject stub files, clear cache on uninstall, and expose `binaryPath` in status.
-- **Upstream build reconciliation** (`open-sse/config/runtimeConfig.js`, `src/lib/db/driver.js`, `open-sse/services/thoughtSignatureStore.js`, `open-sse/translator/schema/index.js`): resolved missing thinking/signature exports, added `envChoice` and `closeDb`, and kept Gemini signature helpers in `geminiThoughtSignatureStore.js`; production build passes with zero import errors.
-- **Centered loading states** (`0871e3a2`, `src/app/(dashboard)/loading.js`, `ExperimentsModal.js`): replaced the top-left skeleton slab with a centered paper spinner panel and centered the dynamic experiments fallback.
-- **Host Statistics card palette and global rule isolation** (`53c928b9`, `19672084`, `neobrutalism-final.css`): scoped the Host Stats overrides to `.hs-*` selectors without raising the global nested-container reset specificity, restoring white framed cards on every menu while keeping `.hs-card`, meters and dividers intact.
+- **Logo selalu kotak dan melengkung**: semua logo penyedia berbentuk 1:1 berlatar putih dengan sudut melengkung, tanpa bingkai tambahan atau distorsi.
+- **Kartu pemakaian kembali terlihat**: panel putih di semua tab Pemakaian pulih dan tab kuning aktif tidak lagi terpotong saat dipindah.
+- **Ukuran ikon dan teks diseragamkan**: tombol, panel, dan angka ringkasan kini memakai ukuran yang proporsional di seluruh menu.
+- **Bilah atas lebih bersih**: tombol pencarian dihapus sementara pintasan ⌘K tetap aktif, dan ikon GitHub tidak lagi memakai bayangan tebal.
+- **Judul catatan rilis lebih sederhana**: baris tanggal dan jumlah perubahan dihapus dari judul rilis pada jendela catatan rilis.
+- **Riwayat rilis lengkap**: seluruh catatan rilis lama dikembalikan agar bisa dibaca dari awal hingga sekarang.
+- **Bersihkan elemen berlebih**: breadcrumb ganda, tombol mengambang, dan tombol tutup kembar dihapus, warna kertas, tinta, dan coral disatukan.
+- **Kartu penyedia lebih ringkas**: teks bantuan panjang di 55 penyedia dihapus, tautan pengaturan tetap tersedia.
+- **Pencarian berkas bantu Meta AI diperluas**: lokasi pencarian diperluas, izin berkas diperbaiki, dan cache dibersihkan saat pencopotan.
+- **Pembangunan aplikasi tanpa galat impor**: kelengkapan ekspor dan pengaturan disesuaikan agar build berhasil bersih.
+- **Loading di tengah halaman**: indikator loading kini tampil di tengah, tidak lagi menempel di pojok kiri atas.
+- **Bingkai kartu pulih di semua menu**: kartu putih kembali terlihat sementara warna dan garis Statistik Host tetap rapi.
 
 ## Improvements
 
-- **CSS payload trimmed** (`adcde398`): dropped 3 legacy stylesheets (`custom-pages.css`, `fresh-theme.css`, `unslop-final.css`), narrowed Tailwind source scan to `src/` and removed the `Inter` font download; built CSS `429K → 340K` (gzip `63.5K → 50.4K`).
-- **Layout JS split** (`adcde398`): `ExperimentsClient` is loaded only when the modal opens; first-load JS down to `313 / 305 / 298 / 286 / 267 kB` across the top dashboard routes.
-- **Provider logo compression** (`adcde398`, `scripts/optimizeProviderLogos.mjs`): capped 443 logos to 96×96 palette PNGs (`6.49MB → 0.66MB`) and compressed both landing previews; `public/` `9.2M → 3.5M` (4.0M after new logos).
-- **Notification polling** (`adcde398`, `NotificationBell.js`): job poll `4s → 8s`, skipped while the tab is hidden, with the notification scan gated on visibility.
-- **Visual parity check** (`adcde398`): A/B computed styles on 8 routes × 120 elements returned `0 diff`, zero horizontal overflow, RSS ~143MB.
+- **Ukuran berkas gaya dipangkas**: CSS turun dari 429 KB menjadi 340 KB sehingga halaman lebih ringan.
+- **Kode eksperimen dimuat saat dibuka**: jendela eksperimen tidak lagi ikut memuat halaman utama sehingga first load lebih ringan.
+- **Logo lebih ringan**: 443 logo dikompresi ke 96×96, ukuran aset turun dari 6,49 MB menjadi 0,66 MB.
+- **Pemeriksaan notifikasi lebih hemat**: jeda diperpanjang dan dihentikan saat tab tidak aktif untuk mengurangi beban server.
+- **Pemeriksaan tampilan menyeluruh**: 8 menu × 120 elemen tidak menunjukkan perbedaan, tanpa luapan horizontal, memori sekitar 143 MB.
 
 ## Chores
 
-- **Version bump**: `v26.12.2026` (same-day release, `26.12.2026` in `package.json` and `package-lock.json`); dashboard badge, `/api/version`, `APP_RELEASE` and the changelog modal all read from this release.
+- **Rilis v26.12.2026**: lencana versi di dashboard, jendela catatan rilis, dan informasi versi kini sama.
 
 # 2026-12-25 · 18 changes
 

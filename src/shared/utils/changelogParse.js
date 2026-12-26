@@ -1,22 +1,38 @@
 // Shared changelog markdown parsing for the Changelog page and the modal.
 
 export const CATEGORY_META = {
-  Features: { icon: "auto_awesome", tint: "#ffe7df", color: "#9c351d" },
-  Fixes: { icon: "task_alt", tint: "#edf7f0", color: "#16603b" },
-  Internal: { icon: "experiment", tint: "#f1eee5", color: "#9c351d" },
-  Removed: { icon: "delete_sweep", tint: "#fad9d5", color: "#b93a1c" },
-  Changed: { icon: "tune", tint: "#efe8d6", color: "#514b3c" },
-  UI: { icon: "palette", tint: "#ffe7df", color: "#9c351d" },
-  Performance: { icon: "speed", tint: "#edf7f0", color: "#16603b" },
-  Security: { icon: "verified_user", tint: "#fad9d5", color: "#b93a1c" },
-  Docs: { icon: "library_books", tint: "#f1eee5", color: "#9c351d" },
+  Features: { icon: "auto_awesome", tint: "var(--nb-coral)", color: "var(--nb-ink)" },
+  Fixes: { icon: "task_alt", tint: "var(--nb-mint)", color: "var(--nb-ink)" },
+  Internal: { icon: "experiment", tint: "var(--nb-paper)", color: "var(--nb-ink)" },
+  Removed: { icon: "delete_sweep", tint: "var(--nb-coral)", color: "var(--nb-ink)" },
+  Changed: { icon: "tune", tint: "var(--nb-yellow)", color: "var(--nb-ink)" },
+  UI: { icon: "palette", tint: "var(--nb-lilac)", color: "var(--nb-ink)" },
+  Performance: { icon: "speed", tint: "var(--nb-mint)", color: "var(--nb-ink)" },
+  Security: { icon: "verified_user", tint: "var(--nb-sky)", color: "var(--nb-ink)" },
+  Docs: { icon: "library_books", tint: "var(--nb-paper)", color: "var(--nb-ink)" },
+  Chores: { icon: "build", tint: "var(--nb-paper)", color: "var(--nb-ink)" },
+  Improvements: { icon: "trending_up", tint: "var(--nb-sky)", color: "var(--nb-ink)" },
 };
+
+export const categoryLabel = (name) => ({
+  Features: "Fitur",
+  Fixes: "Perbaikan",
+  Improvements: "Peningkatan",
+  Chores: "Pemeliharaan",
+  Changed: "Perubahan",
+  Removed: "Dihapus",
+  Internal: "Internal",
+  UI: "Tampilan",
+  Performance: "Kinerja",
+  Security: "Keamanan",
+  Docs: "Dokumentasi",
+}[name] || name);
 
 export function formatHead(title) {
   const m = String(title).match(/(\d{4})-(\d{2})-(\d{2})/);
   if (!m) return { label: title, date: "" };
   const d = new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00.000Z`);
-  const date = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const date = d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const rest = String(title).replace(/^[\d-]+\s*·?\s*/, "").trim();
   return { label: date, date: rest };
 }

@@ -404,112 +404,124 @@ html.materialyou .mdlg-body .st-panel {
   font-weight: 600 !important;
 }
 
-/* Host Statistics: flat ruled grid, mono numerals, Studio Brut meters. */
-html.materialyou .hs-card { padding: 18px 20px !important; }
-html.materialyou .hs-head {
-  display: flex; align-items: center; gap: 10px;
-  padding-bottom: 12px; margin-bottom: 16px;
-  border-bottom: 2px solid var(--nb-ink);
+/* Host Statistics: two ruled paper panels with yellow headers and mono values. */
+html.materialyou main .hs-card[class][class][class] { padding: 18px 20px !important; }
+html.materialyou main .hs-head[class][class][class] {
+  display: flex !important; align-items: center !important; gap: 10px !important;
+  padding-bottom: 12px !important; margin-bottom: 16px !important;
+  border-bottom: 2px solid var(--nb-ink) !important;
 }
-html.materialyou .hs-mark {
-  width: 10px; height: 10px; flex: 0 0 auto;
-  background: var(--nb-yellow); border: 2px solid var(--nb-ink); border-radius: 2px;
+html.materialyou main .hs-mark[class][class][class] {
+  width: 10px !important; height: 10px !important; flex: 0 0 10px !important;
+  background: var(--nb-yellow) !important; border: 2px solid var(--nb-ink) !important;
+  border-radius: 2px !important; box-shadow: none !important;
 }
-html.materialyou .hs-title {
+html.materialyou main .hs-title[class][class][class] {
   font-size: 16px !important; font-weight: 700 !important;
-  margin: 0 !important; color: var(--nb-ink) !important;
+  margin: 0 !important; color: var(--nb-ink) !important; box-shadow: none !important;
+}
+html.materialyou main .hs-platform[class][class][class] {
+  margin-left: auto !important; padding: 3px 9px !important;
+  font-family: var(--nb-mono, monospace) !important; font-size: 10.5px !important;
+  color: var(--nb-ink) !important; background: var(--nb-paper) !important;
+  border: 1.5px solid var(--nb-ink) !important; border-radius: 8px !important;
+  white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
+  max-width: 60% !important; box-shadow: none !important;
+}
+html.materialyou main .hs-error[class][class][class] { font-size: 12px !important; color: var(--nb-ink) !important; background: var(--nb-coral) !important; padding: 6px 10px !important; border: 1px solid var(--nb-ink) !important; }
+html.materialyou main .hs-panels[class][class][class] {
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important; align-items: start !important;
+}
+html.materialyou main .hs-group[class][class][class] {
+  display: flex !important; flex-direction: column !important; min-width: 0 !important;
+  background: var(--nb-surface) !important;
+  border: 2px solid var(--nb-ink) !important;
+  border-radius: 10px !important;
+  box-shadow: 3px 3px 0 var(--nb-ink) !important;
+  overflow: hidden !important; padding: 0 !important;
+}
+html.materialyou main .hs-group-head[class][class][class] {
+  display: flex !important; align-items: center !important; gap: 8px !important;
+  padding: 9px 12px !important;
+  background: var(--nb-yellow) !important;
+  border-bottom: 2px solid var(--nb-ink) !important;
+  color: var(--nb-ink) !important;
+}
+html.materialyou main .hs-group-head h3[class],
+html.materialyou main .hs-group-head h3 {
+  margin: 0 !important; font-size: 13px !important; font-weight: 700 !important; color: var(--nb-ink) !important;
+}
+html.materialyou main .hs-group-icon[class] {
+  font-size: 17px !important; margin-right: 0 !important; margin-left: 0 !important;
+  color: var(--nb-ink) !important; flex-shrink: 0 !important;
+}
+html.materialyou main .hs-rows[class][class][class] {
+  display: flex !important; flex-direction: column !important; padding: 4px 12px 12px !important;
+  gap: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+html.materialyou main .hs-row[class][class][class] {
+  display: flex !important; align-items: baseline !important; justify-content: space-between !important;
+  gap: 10px !important; padding: 8px 0 !important;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.2) !important;
+  background: transparent !important; border-left: 0 !important; border-right: 0 !important; border-top: 0 !important;
   box-shadow: none !important;
 }
-html.materialyou .hs-platform {
-  margin-left: auto; padding: 3px 9px;
-  font-family: var(--nb-mono, "Space Mono", monospace); font-size: 10.5px;
-  color: var(--nb-muted); background: var(--nb-paper);
-  border: 1.5px solid var(--nb-ink); border-radius: 8px;
-  white-space: nowrap; max-width: 60%; overflow: hidden; text-overflow: ellipsis;
+html.materialyou main .hs-row-full[class][class][class] {
+  flex-direction: column !important; align-items: stretch !important; gap: 4px !important;
 }
-html.materialyou .hs-error { font-size: 12px; color: var(--nb-coral); margin: 0 0 12px; }
-html.materialyou .hs-meters {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px; padding-bottom: 16px; margin-bottom: 14px;
-  border-bottom: 1.5px solid rgba(20, 20, 20, 0.2);
+html.materialyou main .hs-label[class][class][class] {
+  font-size: 11px !important; font-weight: 600 !important;
+  color: var(--nb-muted) !important; text-transform: none !important; letter-spacing: 0 !important;
+  white-space: nowrap !important; flex-shrink: 0 !important;
 }
-html.materialyou .hs-meter { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-html.materialyou .hs-meter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-html.materialyou .hs-label {
-  font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--nb-muted);
+html.materialyou main .hs-value[class][class][class] {
+  font-family: var(--nb-mono, monospace) !important; font-size: 12px !important; font-weight: 700 !important;
+  color: var(--nb-ink) !important; text-align: right !important;
+  overflow-wrap: anywhere !important; white-space: normal !important;
 }
-html.materialyou .hs-meter-pct {
-  font-family: var(--nb-mono, "Space Mono", monospace);
-  font-size: 15px; font-weight: 700; color: var(--nb-ink);
+html.materialyou main .hs-row-full .hs-value[class][class][class] {
+  text-align: left !important; font-size: 11.5px !important; line-height: 1.35 !important;
 }
-html.materialyou .hs-track {
-  height: 10px; width: 100%; overflow: hidden;
-  background: var(--nb-paper); border: 1.5px solid var(--nb-ink); border-radius: 6px;
+html.materialyou main .hs-meters[class][class][class] {
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important; padding-top: 12px !important; margin: 0 !important;
+  border: 0 !important; background: transparent !important; box-shadow: none !important;
 }
-html.materialyou .hs-fill { height: 100%; border-right: 1.5px solid var(--nb-ink); }
-html.materialyou .hs-fill-mint { background: var(--nb-mint); }
-html.materialyou .hs-fill-yellow { background: var(--nb-yellow); }
-html.materialyou .hs-fill-coral { background: var(--nb-coral); }
-html.materialyou .hs-meter-foot {
-  display: flex; justify-content: space-between; gap: 8px;
-  font-family: var(--nb-mono, "Space Mono", monospace);
-  font-size: 10.5px; color: var(--nb-muted);
+html.materialyou main .hs-meter[class][class][class] {
+  display: flex !important; flex-direction: column !important; gap: 6px !important; min-width: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
 }
-html.materialyou .hs-grid {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+html.materialyou main .hs-meter-head[class][class][class] {
+  display: flex !important; align-items: baseline !important; justify-content: space-between !important;
+  gap: 6px !important; border: 0 !important; background: transparent !important; padding: 0 !important;
 }
-html.materialyou .hs-stat {
-  display: flex; flex-direction: column; gap: 3px; min-width: 0;
-  padding: 10px 12px; border-top: 1.5px solid rgba(20, 20, 20, 0.2);
+html.materialyou main .hs-meter-pct[class][class][class] {
+  font-family: var(--nb-mono, monospace) !important; font-size: 13px !important; font-weight: 700 !important;
+  color: var(--nb-ink) !important;
 }
-html.materialyou .hs-stat:nth-child(4n + 1) { padding-left: 0; }
-html.materialyou .hs-stat:nth-child(4n + 2),
-html.materialyou .hs-stat:nth-child(4n + 3),
-html.materialyou .hs-stat:nth-child(4n + 4) { border-left: 1.5px solid rgba(20, 20, 20, 0.2); }
-html.materialyou .hs-value {
-  font-family: var(--nb-mono, "Space Mono", monospace);
-  font-size: 12.5px; font-weight: 700; color: var(--nb-ink);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-html.materialyou .hs-note {
-  font-size: 10.5px; color: var(--nb-muted);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-@media (max-width: 760px) {
-  html.materialyou .hs-meters { grid-template-columns: 1fr; gap: 14px; }
-  html.materialyou .hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html.materialyou .hs-stat:nth-child(4n + 1) { padding-left: 12px; }
-  html.materialyou .hs-stat:nth-child(n + 3) { border-top: 1.5px solid rgba(20, 20, 20, 0.2); }
-  html.materialyou .hs-stat:nth-child(odd) { border-left: 0 !important; padding-left: 0 !important; }
-  html.materialyou .hs-stat:nth-child(even) { border-left: 1.5px solid rgba(20, 20, 20, 0.2); }
-}
-
-/* Beat the global nested-container reset (line 201) only inside .hs-card. */
-html.materialyou main .hs-head[class][class][class] { border-bottom: 2px solid var(--nb-ink) !important; }
-html.materialyou main .hs-meters[class][class][class] { border-bottom: 1.5px solid rgba(20, 20, 20, 0.2) !important; }
 html.materialyou main .hs-track[class][class][class] {
-  border: 1.5px solid var(--nb-ink) !important;
-  background: var(--nb-paper) !important;
-  border-radius: 6px !important;
+  height: 9px !important; width: 100% !important; overflow: hidden !important;
+  background: var(--nb-paper) !important; border: 1.5px solid var(--nb-ink) !important;
+  border-radius: 6px !important; box-shadow: none !important;
 }
-html.materialyou main .hs-fill[class][class][class] { border-right: 1.5px solid var(--nb-ink) !important; }
+html.materialyou main .hs-fill[class][class][class] { height: 100% !important; border-right: 1.5px solid var(--nb-ink) !important; }
 html.materialyou main .hs-fill-mint[class][class][class] { background: var(--nb-mint) !important; }
 html.materialyou main .hs-fill-yellow[class][class][class] { background: var(--nb-yellow) !important; }
 html.materialyou main .hs-fill-coral[class][class][class] { background: var(--nb-coral) !important; }
-html.materialyou main .hs-mark[class][class][class] {
-  border: 2px solid var(--nb-ink) !important;
-  background: var(--nb-yellow) !important;
+html.materialyou main .hs-meter-foot[class][class][class] {
+  display: flex !important; justify-content: space-between !important; gap: 6px !important;
+  font-size: 10px !important; color: var(--nb-muted) !important;
+  border: 0 !important; background: transparent !important; padding: 0 !important;
 }
-html.materialyou main .hs-platform[class][class][class] {
-  border: 1.5px solid var(--nb-ink) !important;
-  background: var(--nb-paper) !important;
-}
-html.materialyou main .hs-stat[class][class][class] { border-top: 1.5px solid rgba(20, 20, 20, 0.2) !important; }
-html.materialyou main .hs-stat:nth-child(4n + 2)[class][class][class],
-html.materialyou main .hs-stat:nth-child(4n + 3)[class][class][class],
-html.materialyou main .hs-stat:nth-child(4n + 4)[class][class][class] { border-left: 1.5px solid rgba(20, 20, 20, 0.2) !important; }
 @media (max-width: 760px) {
-  html.materialyou main .hs-stat:nth-child(odd)[class][class][class] { border-left: 0 !important; }
-  html.materialyou main .hs-stat:nth-child(even)[class][class][class] { border-left: 1.5px solid rgba(20, 20, 20, 0.2) !important; }
+  html.materialyou main .hs-panels[class][class][class] { grid-template-columns: minmax(0, 1fr) !important; }
+  html.materialyou main .hs-meters[class][class][class] { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* Changelog release category breakdown wraps on narrow screens. */
+html.materialyou main .cl2-rel-counts[class][class][class] {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
 }

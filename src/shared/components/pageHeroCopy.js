@@ -73,9 +73,9 @@ export const PAGE_HERO_COPY = {
     subtitle: "Change the dashboard password, permissions, backups and appearance from one place.",
   },
   "/dashboard/changelog": {
-    eyebrow: "Release Ledger",
-    title: "Browse the dated release history with a breakdown of every change",
-    subtitle: "Browse the full version history with the fixes, new menus and behaviour changes shipped in each release.",
+    eyebrow: "Catatan rilis",
+    title: "Riwayat rilis lengkap dengan rincian setiap perubahan",
+    subtitle: "Lihat perbaikan, menu baru, dan perubahan perilaku yang hadir di tiap rilis.",
   },
   "/dashboard/api-key-usage": {
     eyebrow: "Key Usage",

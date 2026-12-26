@@ -1,8 +1,8 @@
 "use client";
 
-// Host statistics for the Endpoint page: RAM, storage, CPU, uptime and the
-// router process. Polls /api/host-stats every 10 seconds; CPU% is a delta
-// between samples, so the first load shows n/a until the second sample arrives.
+// Host statistics for the Endpoint page: system and router process details.
+// Polls /api/host-stats every 10 seconds; CPU% is a delta between samples,
+// so the first load shows n/a until the second sample arrives.
 import { useEffect, useState } from "react";
 import { Card } from "@/shared/components";
 
@@ -20,13 +20,22 @@ function fmtUptime(seconds) {
   const d = Math.floor(seconds / 86400);
   const h = Math.floor((seconds % 86400) / 3600);
   const m = Math.floor((seconds % 3600) / 60);
-  return d > 0 ? `${d}d ${h}h` : `${h}h ${m}m`;
+  return d > 0 ? `${d} hari ${h} jam` : `${h} jam ${m} menit`;
 }
 
 function tone(pct) {
   if (pct >= 85) return "coral";
   if (pct >= 65) return "yellow";
   return "mint";
+}
+
+function Row({ label, value, wide }) {
+  return (
+    <div className={wide ? "hs-row hs-row-full" : "hs-row"}>
+      <span className="hs-label">{label}</span>
+      <strong className="hs-value">{value}</strong>
+    </div>
+  );
 }
 
 function Meter({ label, usedText, freeText, percent }) {
@@ -41,19 +50,9 @@ function Meter({ label, usedText, freeText, percent }) {
         <div className={`hs-fill hs-fill-${tone(safe)}`} style={{ width: `${Math.max(2, safe)}%` }} />
       </div>
       <div className="hs-meter-foot">
-        <span>{usedText} used</span>
-        <span>{freeText} free</span>
+        <span>{usedText} terpakai</span>
+        <span>{freeText} kosong</span>
       </div>
-    </div>
-  );
-}
-
-function Stat({ label, value, note }) {
-  return (
-    <div className="hs-stat">
-      <span className="hs-label">{label}</span>
-      <span className="hs-value">{value}</span>
-      {note ? <span className="hs-note">{note}</span> : null}
     </div>
   );
 }
@@ -74,7 +73,7 @@ export default function HostStatsCard() {
           setError("");
         }
       } catch (err) {
-        if (alive) setError(err?.message || "Failed to load host stats");
+        if (alive) setError(err?.message || "Gagal memuat statistik host");
       }
     };
     load();
@@ -88,47 +87,59 @@ export default function HostStatsCard() {
   const mem = stats?.memory;
   const storage = stats?.storage;
   const cpu = stats?.cpu;
+  const proc = stats?.process;
+
   return (
     <Card className="hs-card">
       <div className="hs-head">
         <span className="hs-mark" aria-hidden="true" />
-        <h2 className="hs-title">Host Statistics</h2>
+        <h2 className="hs-title">Statistik host</h2>
         {stats?.platform ? <span className="hs-platform">{stats.platform}</span> : null}
       </div>
 
       {error ? <p className="hs-error">{error}</p> : null}
 
-      <div className="hs-meters">
-        <Meter
-          label="Memory (RAM)"
-          usedText={mem ? fmtBytes(mem.used) : "n/a"}
-          freeText={mem ? fmtBytes(mem.free) : "n/a"}
-          percent={mem?.usedPercent}
-        />
-        <Meter
-          label="Storage"
-          usedText={storage ? fmtBytes(storage.used) : "n/a"}
-          freeText={storage ? fmtBytes(storage.free) : "n/a"}
-          percent={storage?.usedPercent}
-        />
-      </div>
+      <div className="hs-panels">
+        <section className="hs-group">
+          <div className="hs-group-head">
+            <span className="material-symbols-outlined hs-group-icon">computer</span>
+            <h3>Sistem</h3>
+          </div>
+          <div className="hs-rows">
+            <Row label="Penggunaan CPU" value={cpu?.usagePercent == null ? "n/a" : `${cpu.usagePercent}%`} />
+            <Row label="Beban rata-rata" value={cpu ? cpu.loadavg.map((l) => l.toFixed(2)).join(" / ") : "n/a"} />
+            <Row label="Jumlah inti" value={cpu ? `${cpu.cores}` : "n/a"} />
+            <Row label="Waktu aktif" value={fmtUptime(stats?.uptimeSeconds)} />
+            <Row label="Prosesor" value={cpu?.model || "n/a"} wide />
+            <div className="hs-meters">
+              <Meter
+                label="Memori (RAM)"
+                usedText={mem ? fmtBytes(mem.used) : "n/a"}
+                freeText={mem ? fmtBytes(mem.free) : "n/a"}
+                percent={mem?.usedPercent}
+              />
+              <Meter
+                label="Penyimpanan"
+                usedText={storage ? fmtBytes(storage.used) : "n/a"}
+                freeText={storage ? fmtBytes(storage.free) : "n/a"}
+                percent={storage?.usedPercent}
+              />
+            </div>
+          </div>
+        </section>
 
-      <div className="hs-grid">
-        <Stat label="CPU usage" value={cpu?.usagePercent == null ? "n/a" : `${cpu.usagePercent}%`} />
-        <Stat
-          label="Load average"
-          value={cpu ? cpu.loadavg.map((l) => l.toFixed(2)).join(" / ") : "n/a"}
-        />
-        <Stat
-          label="Cores"
-          value={cpu ? `${cpu.cores}` : "n/a"}
-          note={cpu?.model || undefined}
-        />
-        <Stat label="Uptime" value={fmtUptime(stats?.uptimeSeconds)} />
-        <Stat label="Process RSS" value={stats ? fmtBytes(stats.process.rss) : "n/a"} />
-        <Stat label="Heap used" value={stats ? fmtBytes(stats.process.heapUsed) : "n/a"} />
-        <Stat label="Node" value={stats ? stats.process.nodeVersion : "n/a"} />
-        <Stat label="PID" value={stats ? stats.process.pid : "n/a"} />
+        <section className="hs-group">
+          <div className="hs-group-head">
+            <span className="material-symbols-outlined hs-group-icon">memory</span>
+            <h3>Proses</h3>
+          </div>
+          <div className="hs-rows">
+            <Row label="Memori proses" value={proc ? fmtBytes(proc.rss) : "n/a"} />
+            <Row label="Heap terpakai" value={proc ? fmtBytes(proc.heapUsed) : "n/a"} />
+            <Row label="Versi Node" value={proc ? proc.nodeVersion : "n/a"} />
+            <Row label="PID" value={proc ? proc.pid : "n/a"} />
+          </div>
+        </section>
       </div>
     </Card>
   );

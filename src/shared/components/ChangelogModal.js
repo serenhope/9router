@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import Modal from "./Modal";
-import { CATEGORY_META, mergeChangelog, parseChangelog } from "@/shared/utils/changelogParse";
+import { CATEGORY_META, categoryLabel, mergeChangelog, parseChangelog } from "@/shared/utils/changelogParse";
 
 // Release ledger modal: two source tabs, then one ledger card per release with
 // its category chips and complete bullets. Skin lives in clean-neo.css (.clm-*).
@@ -32,10 +32,10 @@ export default function ChangelogModal({ isOpen, onClose }) {
   const sections = useMemo(() => mergeChangelog(parseChangelog(md)), [md]);
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="Changelog" size="xl" footer={null}>
+    <Modal isOpen={isOpen} onClose={onClose} title="Catatan rilis" size="xl" footer={null}>
       <div className="clm">
         <div className="clm-bar">
-          <div className="clm-tabs" role="tablist" aria-label="Changelog source">
+          <div className="clm-tabs" role="tablist" aria-label="Sumber catatan rilis">
             <button
               type="button"
               role="tab"
@@ -60,10 +60,10 @@ export default function ChangelogModal({ isOpen, onClose }) {
         </div>
 
         {sources === null && (
-          <p className="clm-empty">Loading changelog<span className="animate-pulse">…</span></p>
+          <p className="clm-empty">Memuat catatan rilis<span className="animate-pulse">…</span></p>
         )}
         {sources && !sections.length && (
-          <p className="clm-empty">No changelog available for this source.</p>
+          <p className="clm-empty">Belum ada catatan rilis untuk sumber ini.</p>
         )}
 
         <div className="clm-list">
@@ -71,7 +71,7 @@ export default function ChangelogModal({ isOpen, onClose }) {
             <article key={section.key + i} className={`clm-rel ${i === 0 ? "is-newest" : ""}`}>
               <header className="clm-rel-head">
                 <span className="clm-rel-ver">v{versionTag(section.key)}</span>
-                {i === 0 && <span className="clm-rel-new">latest</span>}
+                {i === 0 && <span className="clm-rel-new">terbaru</span>}
               </header>
 
               {section.cats.map((cat) => {
@@ -80,7 +80,7 @@ export default function ChangelogModal({ isOpen, onClose }) {
                   <section key={cat.name} className="clm-cat">
                     <span className="clm-cat-chip">
                       <span className="material-symbols-outlined">{meta.icon}</span>
-                      {cat.name}
+                      {categoryLabel(cat.name)}
                     </span>
                     <ul className="clm-items">
                       {cat.items.map((item, idx) => (
