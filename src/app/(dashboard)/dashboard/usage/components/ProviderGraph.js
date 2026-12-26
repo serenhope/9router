@@ -262,7 +262,7 @@ export default function ProviderGraph({ providers = [], activeRequests = [], las
             aria-pressed={memoryOn}
           >
             <i className="pg-dot" />
-            {memoryOn ? "Memory on" : "Enable memory"}
+            {memoryOn ? "Hide links" : "Show links"}
           </button>
         </div>
       </header>
@@ -271,7 +271,7 @@ export default function ProviderGraph({ providers = [], activeRequests = [], las
         <span><strong>{connectedNodes.length}</strong> connected</span>
         <span><strong>{activeCount}</strong> active now</span>
         <span><strong>{RINGS.length}</strong> orbits</span>
-        <span><strong>{memoryArcs.length}</strong> memory links</span>
+        <span><strong>{memoryArcs.length}</strong> orbit links</span>
       </div>
 
       <div className="pg-toolbar">
@@ -419,7 +419,7 @@ export default function ProviderGraph({ providers = [], activeRequests = [], las
         <span><i className="pg-dot is-active" />Active route</span>
         <span><i className="pg-dot" />Connected</span>
         <span><i className="pg-dot is-catalog" />Catalog</span>
-        <span className="pg-note">{memoryOn ? "Memory on, orbit links saved in 9Router" : "Visual only"}</span>
+        <span className="pg-note">{memoryOn ? "Orbit links drawn from connected providers" : "Orbit links hidden"}</span>
       </footer>
     </section>
   );

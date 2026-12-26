@@ -1,4 +1,4 @@
-# 2026-12-26 · 40 changes
+# 2026-12-26 · 41 changes
 
 ## Features
 
@@ -40,6 +40,7 @@
 
 ## Improvements
 
+- **Honest provider orbit labels**: the provider universe toggle now says Show links, counts orbit links, and explains that links are drawn live from connected providers instead of being saved.
 - **Consistent menu introductions**: every menu, including all media provider pages, now opens with the same yellow title banner and short description.
 - **Tidy cards and labels**: uniform card frames, eight-pixel icon spacing, and wrapping long labels remove clipped text on desktop and mobile.
 - **Smaller CSS payload**: removed three legacy stylesheets, narrowed the Tailwind scan, and dropped the Inter font download, cutting built CSS from 429 KB to 340 KB.
