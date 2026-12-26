@@ -1,4 +1,4 @@
-# 2026-12-26 · 42 changes
+# 2026-12-26 · 43 changes
 
 ## Features
 
@@ -40,6 +40,7 @@
 
 ## Improvements
 
+- **Softer host statistics dividers**: the line under System and Process now uses the same faint grey tone as the rest of the dashboard.
 - **Flat cards with a soft baseline**: hard black drop shadows are gone from every menu and login, replaced by one faint grey line under each card.
 - **Honest provider orbit labels**: the provider universe toggle now says Show links, counts orbit links, and explains that links are drawn live from connected providers instead of being saved.
 - **Consistent menu introductions**: every menu, including all media provider pages, now opens with the same yellow title banner and short description.

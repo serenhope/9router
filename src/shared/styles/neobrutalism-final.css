@@ -448,7 +448,7 @@ html.materialyou main .hs-group-head[class][class][class] {
   display: flex !important; align-items: center !important; gap: 8px !important;
   padding: 0 0 8px !important; margin: 0 0 2px !important;
   background: transparent !important; border: 0 !important;
-  border-bottom: 1px solid var(--nb-ink) !important;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
   color: var(--nb-ink) !important; box-shadow: none !important;
 }
 html.materialyou main .hs-group-head h3[class],
@@ -770,4 +770,8 @@ html.materialyou main section.ul-view :is(.neo-panel, .pg-graph, [class*="rounde
 
 html.materialyou main *:is(.arena-slot, .chrome-segment-indicator, .rd-stat, .sk-empty, .sk-onboard)[class][class][class][class] {
   box-shadow: 0 1px 0 rgba(20, 20, 20, 0.14) !important;
+}
+
+html.materialyou main .hs-group-head[class][class][class][class] {
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
 }
