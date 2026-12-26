@@ -781,3 +781,10 @@ html.materialyou main .hs-group-head[class][class][class][class] {
   border-top: 0 !important; border-left: 0 !important; border-right: 0 !important;
   border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
 }
+
+html.materialyou main :is(.hs-panels, .hs-rows, .hs-row, .hs-row-full, .hs-meters, .hs-meter, .hs-meter-head, .hs-meter-foot)[class][class][class][class] {
+  border-radius: 0 !important;
+}
+html.materialyou main .hs-row[class][class][class][class] {
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
+}

@@ -1,4 +1,4 @@
-# 2026-12-26 · 44 changes
+# 2026-12-26 · 45 changes
 
 ## Features
 
@@ -40,6 +40,7 @@
 
 ## Improvements
 
+- **Straight host statistics rows**: stat dividers are now flat fine lines with no curved ends.
 - **Straight host statistics headings**: the System and Process rows now sit on one straight fine line with no curved corners.
 - **Softer host statistics dividers**: the line under System and Process now uses the same faint grey tone as the rest of the dashboard.
 - **Flat cards with a soft baseline**: hard black drop shadows are gone from every menu and login, replaced by one faint grey line under each card.
