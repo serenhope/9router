@@ -404,71 +404,75 @@ html.materialyou .mdlg-body .st-panel {
   font-weight: 600 !important;
 }
 
-/* Host Statistics: two ruled paper panels with yellow headers and mono values. */
-html.materialyou main .hs-card[class][class][class] { padding: 18px 20px !important; }
+/* Host Statistics: one framed card with two plain ruled columns, no nested cards. */
+html.materialyou main .hs-card[class][class][class] { padding: 0 !important; overflow: hidden !important; }
 html.materialyou main .hs-head[class][class][class] {
   display: flex !important; align-items: center !important; gap: 10px !important;
-  padding-bottom: 12px !important; margin-bottom: 16px !important;
+  padding: 12px 16px !important; margin: 0 !important;
+  background: var(--nb-yellow) !important;
   border-bottom: 2px solid var(--nb-ink) !important;
 }
 html.materialyou main .hs-mark[class][class][class] {
   width: 10px !important; height: 10px !important; flex: 0 0 10px !important;
-  background: var(--nb-yellow) !important; border: 2px solid var(--nb-ink) !important;
+  background: var(--nb-surface) !important; border: 2px solid var(--nb-ink) !important;
   border-radius: 2px !important; box-shadow: none !important;
 }
 html.materialyou main .hs-title[class][class][class] {
-  font-size: 16px !important; font-weight: 700 !important;
+  font-size: 15px !important; font-weight: 700 !important;
   margin: 0 !important; color: var(--nb-ink) !important; box-shadow: none !important;
 }
 html.materialyou main .hs-platform[class][class][class] {
   margin-left: auto !important; padding: 3px 9px !important;
   font-family: var(--nb-mono, monospace) !important; font-size: 10.5px !important;
-  color: var(--nb-ink) !important; background: var(--nb-paper) !important;
+  color: var(--nb-ink) !important; background: var(--nb-surface) !important;
   border: 1.5px solid var(--nb-ink) !important; border-radius: 8px !important;
   white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important;
   max-width: 60% !important; box-shadow: none !important;
 }
-html.materialyou main .hs-error[class][class][class] { font-size: 12px !important; color: var(--nb-ink) !important; background: var(--nb-coral) !important; padding: 6px 10px !important; border: 1px solid var(--nb-ink) !important; }
+html.materialyou main .hs-error[class][class][class] { font-size: 12px !important; color: var(--nb-ink) !important; background: var(--nb-coral) !important; padding: 6px 16px !important; border: 0 !important; border-bottom: 1px solid var(--nb-ink) !important; }
 html.materialyou main .hs-panels[class][class][class] {
   display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 14px !important; align-items: start !important;
+  gap: 0 !important; align-items: start !important;
+  padding: 0 !important; margin: 0 !important; border: 0 !important;
+  background: transparent !important; box-shadow: none !important;
 }
 html.materialyou main .hs-group[class][class][class] {
   display: flex !important; flex-direction: column !important; min-width: 0 !important;
-  background: var(--nb-surface) !important;
-  border: 2px solid var(--nb-ink) !important;
-  border-radius: 10px !important;
-  box-shadow: 3px 3px 0 var(--nb-ink) !important;
-  overflow: hidden !important; padding: 0 !important;
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; padding: 14px 16px 16px !important;
+}
+html.materialyou main .hs-group + .hs-group[class][class][class] {
+  border-left: 2px solid var(--nb-ink) !important;
 }
 html.materialyou main .hs-group-head[class][class][class] {
   display: flex !important; align-items: center !important; gap: 8px !important;
-  padding: 9px 12px !important;
-  background: var(--nb-yellow) !important;
-  border-bottom: 2px solid var(--nb-ink) !important;
-  color: var(--nb-ink) !important;
+  padding: 0 0 8px !important; margin: 0 0 2px !important;
+  background: transparent !important; border: 0 !important;
+  border-bottom: 1px solid var(--nb-ink) !important;
+  color: var(--nb-ink) !important; box-shadow: none !important;
 }
 html.materialyou main .hs-group-head h3[class],
 html.materialyou main .hs-group-head h3 {
-  margin: 0 !important; font-size: 13px !important; font-weight: 700 !important; color: var(--nb-ink) !important;
+  margin: 0 !important; font-size: 12px !important; font-weight: 700 !important;
+  color: var(--nb-ink) !important; text-transform: uppercase !important; letter-spacing: 0.04em !important;
 }
 html.materialyou main .hs-group-icon[class] {
   font-size: 17px !important; margin-right: 0 !important; margin-left: 0 !important;
   color: var(--nb-ink) !important; flex-shrink: 0 !important;
 }
 html.materialyou main .hs-rows[class][class][class] {
-  display: flex !important; flex-direction: column !important; padding: 4px 12px 12px !important;
+  display: flex !important; flex-direction: column !important; padding: 0 !important;
   gap: 0 !important; background: transparent !important; border: 0 !important; box-shadow: none !important;
 }
 html.materialyou main .hs-row[class][class][class] {
   display: flex !important; align-items: baseline !important; justify-content: space-between !important;
-  gap: 10px !important; padding: 8px 0 !important;
+  gap: 10px !important; padding: 7px 0 !important;
   border-bottom: 1px solid rgba(20, 20, 20, 0.2) !important;
-  background: transparent !important; border-left: 0 !important; border-right: 0 !important; border-top: 0 !important;
-  box-shadow: none !important;
+  border-left: 0 !important; border-right: 0 !important; border-top: 0 !important;
+  background: transparent !important; box-shadow: none !important;
 }
 html.materialyou main .hs-row-full[class][class][class] {
-  flex-direction: column !important; align-items: stretch !important; gap: 4px !important;
+  flex-direction: column !important; align-items: stretch !important; gap: 3px !important;
 }
 html.materialyou main .hs-label[class][class][class] {
   font-size: 11px !important; font-weight: 600 !important;
@@ -484,7 +488,7 @@ html.materialyou main .hs-row-full .hs-value[class][class][class] {
   text-align: left !important; font-size: 11.5px !important; line-height: 1.35 !important;
 }
 html.materialyou main .hs-meters[class][class][class] {
-  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  display: grid !important; grid-template-columns: minmax(0, 1fr) !important;
   gap: 12px !important; padding-top: 12px !important; margin: 0 !important;
   border: 0 !important; background: transparent !important; box-shadow: none !important;
 }
@@ -516,9 +520,14 @@ html.materialyou main .hs-meter-foot[class][class][class] {
 }
 @media (max-width: 760px) {
   html.materialyou main .hs-panels[class][class][class] { grid-template-columns: minmax(0, 1fr) !important; }
-  html.materialyou main .hs-meters[class][class][class] { grid-template-columns: minmax(0, 1fr) !important; }
+  html.materialyou main .hs-group + .hs-group[class][class][class] {
+    border-left: 0 !important; border-top: 2px solid var(--nb-ink) !important;
+  }
+  html.materialyou main .hs-platform[class][class][class] {
+    max-width: 100% !important; white-space: normal !important;
+    overflow: visible !important; text-overflow: clip !important;
+  }
 }
-
 /* Changelog release category breakdown wraps on narrow screens. */
 html.materialyou main .cl2-rel-counts[class][class][class] {
   white-space: normal !important;
