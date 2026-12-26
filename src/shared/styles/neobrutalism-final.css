@@ -623,3 +623,62 @@ html.materialyou main .ex-icon-btn[class][class][class] .material-symbols-outlin
 @media (max-width: 640px) {
   html.materialyou main .ex-arrow[class][class][class] { display: none !important; }
 }
+
+/* Experiments status strip: flat dashed paper panel, no yellow header or offset shadow. */
+html.materialyou main .ex-overview[class][class][class] {
+  background: var(--nb-paper) !important;
+  border: 1.5px dashed var(--nb-ink) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+html.materialyou main .ex-overview-head[class][class][class] {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  gap: 8px !important; padding: 9px 14px !important;
+  border-bottom: 1px solid var(--nb-ink) !important;
+  background: transparent !important;
+}
+html.materialyou main .ex-overview-label[class][class][class] {
+  font-size: 11px !important; font-weight: 700 !important; color: var(--nb-ink) !important;
+}
+html.materialyou main .ex-overview-count[class][class][class] {
+  font-family: var(--nb-mono, monospace) !important; font-size: 10.5px !important;
+  color: var(--nb-muted) !important;
+}
+html.materialyou main .ex-overview-grid[class][class][class] {
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 0 !important; padding: 0 !important; margin: 0 !important;
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+html.materialyou main .ex-overview-cell[class][class][class] {
+  display: flex !important; align-items: center !important; gap: 8px !important;
+  padding: 11px 14px !important; min-width: 0 !important;
+  border: 0 !important; border-right: 1px solid rgba(20, 20, 20, 0.25) !important;
+  background: transparent !important; box-shadow: none !important;
+}
+html.materialyou main .ex-overview-cell:last-child[class][class][class] { border-right: 0 !important; }
+html.materialyou main .ex-overview-cell > .material-symbols-outlined[class] {
+  font-size: 18px !important; color: var(--nb-ink) !important; flex-shrink: 0 !important;
+  margin-right: 0 !important; margin-left: 0 !important;
+}
+html.materialyou main .ex-overview-cell > div[class] {
+  display: flex !important; flex-direction: column !important; gap: 2px !important; min-width: 0 !important;
+}
+html.materialyou main .ex-overview-cell strong[class] {
+  font-size: 11px !important; font-weight: 700 !important; color: var(--nb-ink) !important;
+  overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important;
+}
+html.materialyou main .ex-status[class][class][class] {
+  font-family: var(--nb-mono, monospace) !important; font-size: 10px !important;
+  font-weight: 700 !important; color: var(--nb-muted) !important;
+  text-transform: uppercase !important; letter-spacing: 0.04em !important;
+}
+html.materialyou main .ex-status.is-on[class][class][class] { color: var(--nb-ink) !important; }
+@media (max-width: 760px) {
+  html.materialyou main .ex-overview-grid[class][class][class] { grid-template-columns: minmax(0, 1fr) !important; }
+  html.materialyou main .ex-overview-cell[class][class][class] {
+    border-right: 0 !important; border-bottom: 1px solid rgba(20, 20, 20, 0.25) !important;
+  }
+  html.materialyou main .ex-overview-cell:last-child[class][class][class] { border-bottom: 0 !important; }
+}

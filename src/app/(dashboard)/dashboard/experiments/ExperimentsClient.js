@@ -207,6 +207,36 @@ export default function ExperimentsClient() {
           </div>
         </header>
 
+        <section className="ex-overview">
+          <div className="ex-overview-head">
+            <span className="ex-overview-label">Feature status</span>
+            <span className="ex-overview-count">{activeCount} of 3 enabled</span>
+          </div>
+          <div className="ex-overview-grid">
+            <div className="ex-overview-cell">
+              <span className="material-symbols-outlined">shield_lock</span>
+              <div>
+                <strong>Hide Raw Errors</strong>
+                <span className={hideError ? "ex-status is-on" : "ex-status"}>{hideError ? "Enabled" : "Off"}</span>
+              </div>
+            </div>
+            <div className="ex-overview-cell">
+              <span className="material-symbols-outlined">auto_delete</span>
+              <div>
+                <strong>Auto Prune Dead Connections</strong>
+                <span className={autoPrune ? "ex-status is-on" : "ex-status"}>{autoPrune ? "Enabled" : "Off"}</span>
+              </div>
+            </div>
+            <div className="ex-overview-cell">
+              <span className="material-symbols-outlined">visibility</span>
+              <div>
+                <strong>Vision Bridge</strong>
+                <span className={vbActive ? "ex-status is-on" : "ex-status"}>{vbActive ? "Enabled" : "Off"}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="ex-card">
           <div className="ex-head">
             <span className="material-symbols-outlined ex-icon">shield_lock</span>
