@@ -1,4 +1,4 @@
-# 2026-12-26 · 45 changes
+# 2026-12-26 · 46 changes
 
 ## Features
 
@@ -40,6 +40,7 @@
 
 ## Improvements
 
+- **Clean section headers everywhere**: header and row dividers in Host Statistics and Experiments are now straight, fine grey lines with no curved ends.
 - **Straight host statistics rows**: stat dividers are now flat fine lines with no curved ends.
 - **Straight host statistics headings**: the System and Process rows now sit on one straight fine line with no curved corners.
 - **Softer host statistics dividers**: the line under System and Process now uses the same faint grey tone as the rest of the dashboard.

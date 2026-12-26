@@ -788,3 +788,13 @@ html.materialyou main :is(.hs-panels, .hs-rows, .hs-row, .hs-row-full, .hs-meter
 html.materialyou main .hs-row[class][class][class][class] {
   border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
 }
+
+html.materialyou main :is(.hs-head, .ex-head)[class][class][class][class] {
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
+  border-top-left-radius: 12px !important; border-top-right-radius: 12px !important;
+  border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important;
+}
+html.materialyou main .ex-overview-head[class][class][class][class] {
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
+  border-radius: 0 !important;
+}
