@@ -819,3 +819,8 @@ html.materialyou main .hs-group + .hs-group[class][class][class][class] {
   box-shadow: 0 1px 0 rgba(20, 20, 20, 0.14) !important;
   padding: 14px 16px 16px !important;
 }
+
+html.materialyou main input.w-14[class][class][class],
+html.materialyou main input.w-16[class][class][class] {
+  padding: 4px 4px !important;
+}

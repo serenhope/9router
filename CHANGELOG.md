@@ -1,4 +1,4 @@
-# 2026-12-26 · 47 changes
+# 2026-12-27 · 44 changes
 
 ## Features
 
@@ -25,6 +25,7 @@
 
 ## Fixes
 
+- **Compact number inputs**: narrow numeric fields in Auto Harvester now fit their full values without clipping.
 - **Provider logos pinned square**: all provider logos use a 1:1 white rounded plate with no extra frame or distortion.
 - **Usage cards and active tab restored**: white panels are visible again in every tab, and the active yellow tab is no longer clipped when switching.
 - **Normalized icon and text sizes**: buttons, panels, and summary figures now use consistent sizes across all menus.
@@ -40,12 +41,8 @@
 
 ## Improvements
 
-- **Separate host statistics cards**: System and Process now appear as two distinct framed cards with space between them, with no dividing line.
-- **Clean section headers everywhere**: header and row dividers in Host Statistics and Experiments are now straight, fine grey lines with no curved ends.
-- **Straight host statistics rows**: stat dividers are now flat fine lines with no curved ends.
-- **Straight host statistics headings**: the System and Process rows now sit on one straight fine line with no curved corners.
-- **Softer host statistics dividers**: the line under System and Process now uses the same faint grey tone as the rest of the dashboard.
 - **Flat cards with a soft baseline**: hard black drop shadows are gone from every menu and login, replaced by one faint grey line under each card.
+- **Separate host statistics cards**: System and Process now appear as two distinct framed cards with straight, fine grey dividers and no curved or joining lines.
 - **Honest provider orbit labels**: the provider universe toggle now says Show links, counts orbit links, and explains that links are drawn live from connected providers instead of being saved.
 - **Consistent menu introductions**: every menu, including all media provider pages, now opens with the same yellow title banner and short description.
 - **Tidy cards and labels**: uniform card frames, eight-pixel icon spacing, and wrapping long labels remove clipped text on desktop and mobile.
@@ -57,7 +54,7 @@
 
 ## Chores
 
-- **Version bump**: v26.12.2026 (same-day release); dashboard badge, /api/version, and changelog modal all read from this release.
+- **Version bump**: v27.12.2026; dashboard badge, version endpoint, and changelog modal all read from this release.
 
 # 2026-12-25 · 18 changes
 
