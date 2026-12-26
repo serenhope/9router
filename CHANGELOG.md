@@ -1,4 +1,4 @@
-# 2026-12-26 · 46 changes
+# 2026-12-26 · 47 changes
 
 ## Features
 
@@ -40,6 +40,7 @@
 
 ## Improvements
 
+- **Separate host statistics cards**: System and Process now appear as two distinct framed cards with space between them, with no dividing line.
 - **Clean section headers everywhere**: header and row dividers in Host Statistics and Experiments are now straight, fine grey lines with no curved ends.
 - **Straight host statistics rows**: stat dividers are now flat fine lines with no curved ends.
 - **Straight host statistics headings**: the System and Process rows now sit on one straight fine line with no curved corners.

@@ -798,3 +798,24 @@ html.materialyou main .ex-overview-head[class][class][class][class] {
   border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
   border-radius: 0 !important;
 }
+
+/* Host Statistics: System and Process as separate framed cards, no joining rule. */
+html.materialyou main .hs-card[class][class][class][class] {
+  padding: 0 !important; border: 0 !important; background: transparent !important;
+  box-shadow: none !important; overflow: visible !important;
+}
+html.materialyou main .hs-head[class][class][class][class] {
+  border: 2px solid var(--nb-ink) !important; border-radius: 12px !important;
+  margin: 0 0 14px 0 !important;
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.14) !important;
+}
+html.materialyou main .hs-panels[class][class][class][class] {
+  gap: 14px !important; border-radius: 0 !important;
+}
+html.materialyou main .hs-group[class][class][class][class],
+html.materialyou main .hs-group + .hs-group[class][class][class][class] {
+  background: var(--nb-surface) !important;
+  border: 2px solid var(--nb-ink) !important; border-radius: 12px !important;
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.14) !important;
+  padding: 14px 16px 16px !important;
+}
