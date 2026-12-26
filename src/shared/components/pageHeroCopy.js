@@ -92,6 +92,56 @@ export const PAGE_HERO_COPY = {
     title: "Collect proxy and runtime errors with response context",
     subtitle: "Collect proxy and runtime errors with their context so recurring faults stand out.",
   },
+  "/dashboard/media-providers/embedding": {
+    eyebrow: "Embedding Providers",
+    title: "Turn text into vectors with a connected embedding provider",
+    subtitle: "Connect embedding endpoints and use them for search, indexing and retrieval workflows.",
+  },
+  "/dashboard/media-providers/image": {
+    eyebrow: "Text to Image",
+    title: "Generate images through dedicated media providers",
+    subtitle: "Connect image providers and route generation calls without changing your client.",
+  },
+  "/dashboard/media-providers/imageToText": {
+    eyebrow: "Image to Text",
+    title: "Describe and understand images with a connected model",
+    subtitle: "Connect vision providers that read image inputs and return structured text answers.",
+  },
+  "/dashboard/media-providers/tts": {
+    eyebrow: "Text to Speech",
+    title: "Turn written text into speech through a media provider",
+    subtitle: "Connect speech synthesis providers and route audio generation calls from one endpoint.",
+  },
+  "/dashboard/media-providers/stt": {
+    eyebrow: "Speech to Text",
+    title: "Transcribe audio with a connected speech provider",
+    subtitle: "Connect transcription providers and send audio files through the same gateway.",
+  },
+  "/dashboard/media-providers/video": {
+    eyebrow: "Video",
+    title: "Generate video with a dedicated media provider",
+    subtitle: "Connect video generation providers and manage their credentials in one place.",
+  },
+  "/dashboard/media-providers/music": {
+    eyebrow: "Music",
+    title: "Generate music through a connected audio provider",
+    subtitle: "Connect music providers and route audio generation calls from the gateway.",
+  },
+  "/dashboard/media-providers/systemone": {
+    eyebrow: "System One",
+    title: "Connect System One media routing",
+    subtitle: "Add System One credentials and make its media endpoints available to your clients.",
+  },
+  "/dashboard/media-providers/webSearch": {
+    eyebrow: "Web Search",
+    title: "Connect search providers for current answers",
+    subtitle: "Connect search providers so tools can look up fresh pages during a request.",
+  },
+  "/dashboard/media-providers/webFetch": {
+    eyebrow: "Web Fetch",
+    title: "Connect fetch providers for reading web pages",
+    subtitle: "Connect fetch providers so tools can open and read pages during a request.",
+  },
   "/dashboard/media-providers/web": {
     eyebrow: "Web Search & Fetch",
     title: "Connect search and fetch providers for current answers",

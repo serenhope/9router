@@ -682,3 +682,62 @@ html.materialyou main .ex-status.is-on[class][class][class] { color: var(--nb-in
   }
   html.materialyou main .ex-overview-cell:last-child[class][class][class] { border-bottom: 0 !important; }
 }
+
+/* ==========================================================================
+   Unified menu system: one hero, one card rhythm, one icon gap on every route
+   ========================================================================== */
+html.materialyou main header.st-hero[class][class][class] {
+  padding: 20px 24px !important;
+  margin: 0 0 20px 0 !important;
+  box-shadow: 3px 3px 0 var(--nb-ink) !important;
+}
+html.materialyou main header.st-hero .st-eyebrow {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  opacity: 0.72 !important;
+  margin: 0 0 4px !important;
+}
+html.materialyou main header.st-hero .st-title {
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.015em !important;
+}
+html.materialyou main header.st-hero .st-sub {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  margin: 6px 0 0 !important;
+  opacity: 0.82 !important;
+}
+html.materialyou main .ex-card[class][class][class] {
+  border-radius: var(--nb-radius) !important;
+  box-shadow: 4px 4px 0 var(--nb-ink) !important;
+}
+html.materialyou main .material-symbols-outlined[class*="mr-"] {
+  margin-right: 8px !important;
+}
+html.materialyou main :is(button, a, span, div)[class*="gap-1"]:has(> .material-symbols-outlined) {
+  column-gap: 8px !important;
+}
+html.materialyou main .min-w-0 > .text-xs.text-text-muted.truncate,
+html.materialyou main code.truncate {
+  overflow: visible !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+  word-break: break-word !important;
+}
+
+html.materialyou main .group-new-pill[class] {
+  column-gap: 8px !important;
+}
+@media (max-width: 760px) {
+  html.materialyou main button.arena-preset[class] {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    height: auto !important;
+    line-height: 1.35 !important;
+  }
+}

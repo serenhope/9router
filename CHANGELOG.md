@@ -1,4 +1,4 @@
-# 2026-12-26 · 38 changes
+# 2026-12-26 · 40 changes
 
 ## Features
 
@@ -40,6 +40,8 @@
 
 ## Improvements
 
+- **Consistent menu introductions**: every menu, including all media provider pages, now opens with the same yellow title banner and short description.
+- **Tidy cards and labels**: uniform card frames, eight-pixel icon spacing, and wrapping long labels remove clipped text on desktop and mobile.
 - **Smaller CSS payload**: removed three legacy stylesheets, narrowed the Tailwind scan, and dropped the Inter font download, cutting built CSS from 429 KB to 340 KB.
 - **Lighter initial JS**: the Experiments client is loaded only when the modal opens, lowering first-load bundle size on main dashboard routes.
 - **Compressed provider logos**: capped 443 logos at 96×96 palette PNGs, shrinking assets from 6.49 MB to 0.66 MB.
