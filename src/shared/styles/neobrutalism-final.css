@@ -542,3 +542,84 @@ html.materialyou main .cl2-rel-counts[class][class][class] {
     text-overflow: clip !important;
   }
 }
+
+/* Labs & Experiments: Studio Brut single framed cards with yellow headers. */
+html.materialyou main .ex-root[class][class][class] { display: flex !important; flex-direction: column !important; gap: 16px !important; max-width: 960px !important; min-width: 0 !important; }
+html.materialyou main .ex-card[class][class][class] {
+  background: var(--nb-surface) !important; border: 2px solid var(--nb-ink) !important;
+  border-radius: 10px !important; box-shadow: 3px 3px 0 var(--nb-ink) !important;
+  overflow: hidden !important; padding: 0 !important;
+}
+html.materialyou main .ex-head[class][class][class] {
+  display: flex !important; align-items: center !important; gap: 10px !important;
+  padding: 10px 14px !important; background: var(--nb-yellow) !important;
+  border-bottom: 2px solid var(--nb-ink) !important;
+}
+html.materialyou main .ex-icon[class][class][class] { font-size: 20px !important; color: var(--nb-ink) !important; margin-right: 0 !important; flex-shrink: 0 !important; }
+html.materialyou main .ex-head-copy[class][class][class] { display: flex !important; align-items: center !important; gap: 8px !important; flex-wrap: wrap !important; min-width: 0 !important; flex: 1 1 auto !important; }
+html.materialyou main .ex-head[class][class][class] h2 { margin: 0 !important; font-size: 14px !important; font-weight: 700 !important; color: var(--nb-ink) !important; }
+html.materialyou main .ex-tag[class][class][class] {
+  font-size: 10px !important; font-weight: 600 !important; color: var(--nb-ink) !important;
+  background: var(--nb-surface) !important; border: 1.5px solid var(--nb-ink) !important;
+  border-radius: 7px !important; padding: 2px 7px !important; line-height: 1.4 !important;
+}
+html.materialyou main .ex-tag[class][class][class].is-on { background: var(--nb-mint) !important; }
+html.materialyou main .ex-body[class][class][class] { display: flex !important; flex-direction: column !important; gap: 12px !important; padding: 14px !important; align-items: flex-start !important; }
+html.materialyou main .ex-desc[class][class][class] { margin: 0 !important; font-size: 12.5px !important; line-height: 1.55 !important; color: var(--nb-muted) !important; }
+html.materialyou main .ex-desc[class][class][class] strong { color: var(--nb-ink) !important; font-weight: 700 !important; }
+html.materialyou main .ex-box[class][class][class] {
+  width: 100% !important; background: var(--nb-paper) !important;
+  border: 1.5px solid var(--nb-ink) !important; border-radius: 8px !important;
+  padding: 12px !important; display: flex !important; flex-direction: column !important; gap: 10px !important;
+  box-shadow: none !important;
+}
+html.materialyou main .ex-box-head[class][class][class] {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  gap: 8px !important; font-size: 11px !important; font-weight: 700 !important; color: var(--nb-ink) !important;
+}
+html.materialyou main .ex-mono[class][class][class] { margin: 0 !important; font-family: var(--nb-mono, monospace) !important; font-size: 11.5px !important; color: var(--nb-ink) !important; overflow-wrap: anywhere !important; }
+html.materialyou main .ex-hint[class][class][class] { color: var(--nb-muted) !important; font-style: italic !important; }
+html.materialyou main .ex-stack[class][class][class] { display: flex !important; flex-direction: column !important; gap: 8px !important; }
+html.materialyou main .ex-textarea[class][class][class] {
+  width: 100% !important; background: var(--nb-surface) !important; color: var(--nb-ink) !important;
+  border: 1.5px solid var(--nb-ink) !important; border-radius: 7px !important;
+  padding: 8px 10px !important; font-family: var(--nb-mono, monospace) !important; font-size: 11.5px !important;
+  resize: vertical !important; outline: none !important;
+}
+html.materialyou main .ex-actions[class][class][class] { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }
+html.materialyou main .ex-btn[class][class][class] {
+  display: inline-flex !important; align-items: center !important; gap: 6px !important;
+  padding: 6px 11px !important; font-size: 11.5px !important; font-weight: 700 !important;
+  color: var(--nb-ink) !important; background: var(--nb-surface) !important;
+  border: 1.5px solid var(--nb-ink) !important; border-radius: 7px !important;
+  box-shadow: 2px 2px 0 var(--nb-ink) !important; cursor: pointer !important;
+}
+html.materialyou main .ex-btn[class][class][class].is-primary { background: var(--nb-yellow) !important; }
+html.materialyou main .ex-btn[class][class][class].is-right { margin-left: auto !important; }
+html.materialyou main .ex-btn[class][class][class]:disabled { opacity: 0.55 !important; cursor: not-allowed !important; }
+html.materialyou main .ex-btn[class][class][class] .material-symbols-outlined { font-size: 15px !important; margin-right: 0 !important; }
+html.materialyou main .ex-empty[class][class][class] { margin: 0 !important; font-size: 11.5px !important; color: var(--nb-muted) !important; }
+html.materialyou main .ex-pair[class][class][class] { display: flex !important; align-items: flex-end !important; gap: 8px !important; flex-wrap: wrap !important; }
+html.materialyou main .ex-pair-field[class][class][class] { flex: 1 1 200px !important; min-width: 0 !important; display: flex !important; flex-direction: column !important; gap: 4px !important; }
+html.materialyou main .ex-pair-field[class][class][class] label { font-size: 10.5px !important; font-weight: 700 !important; color: var(--nb-muted) !important; }
+html.materialyou main .ex-pick[class][class][class] {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  gap: 8px !important; min-width: 0 !important; width: 100% !important; height: 34px !important;
+  padding: 0 9px !important; background: var(--nb-surface) !important; color: var(--nb-ink) !important;
+  border: 1.5px solid var(--nb-ink) !important; border-radius: 7px !important;
+  font-family: var(--nb-mono, monospace) !important; font-size: 11.5px !important; text-align: left !important;
+  cursor: pointer !important;
+}
+html.materialyou main .ex-pick[class][class][class] span:first-child { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+html.materialyou main .ex-pick[class][class][class] .material-symbols-outlined { font-size: 16px !important; flex-shrink: 0 !important; margin-right: 0 !important; }
+html.materialyou main .ex-arrow[class][class][class] { font-size: 18px !important; color: var(--nb-muted) !important; margin: 0 0 7px !important; flex-shrink: 0 !important; }
+html.materialyou main .ex-icon-btn[class][class][class] {
+  width: 34px !important; height: 34px !important; flex-shrink: 0 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  background: var(--nb-surface) !important; color: var(--nb-ink) !important;
+  border: 1.5px solid var(--nb-ink) !important; border-radius: 7px !important; cursor: pointer !important;
+}
+html.materialyou main .ex-icon-btn[class][class][class] .material-symbols-outlined { font-size: 17px !important; margin-right: 0 !important; }
+@media (max-width: 640px) {
+  html.materialyou main .ex-arrow[class][class][class] { display: none !important; }
+}

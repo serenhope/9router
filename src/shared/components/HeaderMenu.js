@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import PropTypes from "prop-types";
 import ChangelogModal from "./ChangelogModal";
-import ExperimentsModal from "./ExperimentsModal";
 import { ConfirmModal } from "./Modal";
 import { useSessionStore } from "@/store/sessionStore";
 
@@ -41,7 +40,6 @@ export default function HeaderMenu({ onLogout }) {
   const canShutdown = role !== "apikey";
   const [isOpen, setIsOpen] = useState(false);
   const [changelogOpen, setChangelogOpen] = useState(false);
-  const [experimentsOpen, setExperimentsOpen] = useState(false);
   const [shutdownOpen, setShutdownOpen] = useState(false);
   const [isShuttingDown, setIsShuttingDown] = useState(false);
   const menuRef = useRef(null);
@@ -84,13 +82,6 @@ export default function HeaderMenu({ onLogout }) {
 
         {isOpen && (
           <div className="absolute right-0 top-full mt-2 w-60 bg-surface border-2 border-[var(--neo-ink,#121212)] rounded-none shadow-[2px_2px_0_#121212] z-50 slide-in-top overflow-hidden py-1">
-            {canShutdown && (
-              <MenuItem
-                icon="biotech"
-                label="Experimental features"
-                onClick={() => { close(); setExperimentsOpen(true); }}
-              />
-            )}
             <MenuItem
               icon="history_toggle_off"
               label="Change Log"
@@ -115,7 +106,6 @@ export default function HeaderMenu({ onLogout }) {
       </div>
 
       <ChangelogModal isOpen={changelogOpen} onClose={() => setChangelogOpen(false)} />
-      <ExperimentsModal isOpen={experimentsOpen} onClose={() => setExperimentsOpen(false)} />
       <ConfirmModal
         isOpen={shutdownOpen}
         onClose={() => setShutdownOpen(false)}

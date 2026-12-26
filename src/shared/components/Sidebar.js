@@ -43,6 +43,7 @@ const debugItems = [
 
 const systemItems = [
   { href: "/dashboard/proxy-pools", label: "Network Pools", icon: "router" },
+  { href: "/dashboard/experiments", label: "Experiments", icon: "biotech" },
 ];
 
 // Nothing is granted until /api/auth/status says so. The menu used to fall back
