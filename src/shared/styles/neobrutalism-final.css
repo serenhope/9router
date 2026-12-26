@@ -775,3 +775,9 @@ html.materialyou main *:is(.arena-slot, .chrome-segment-indicator, .rd-stat, .sk
 html.materialyou main .hs-group-head[class][class][class][class] {
   border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
 }
+
+html.materialyou main .hs-group-head[class][class][class][class] {
+  border-radius: 0 !important;
+  border-top: 0 !important; border-left: 0 !important; border-right: 0 !important;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14) !important;
+}
